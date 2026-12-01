@@ -1,0 +1,1950 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>CONVENT PHOTO</title>
+<link rel="icon" type="image/png" href="logo.png">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#ffffff">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="CONVENT Photo">
+<script>
+(function(){try{var t=localStorage.getItem('smkrp_tema')||'auto';var g=t==='gelap'||(t==='auto'&&matchMedia('(prefers-color-scheme: dark)').matches);document.documentElement.dataset.tema=g?'gelap':'cerah';}catch(e){}})();
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#232a5c;--tajuk:#232a5c;--kuning:#f2c935;--kuning2:#fbeec0;--kuning3:#fdf4d6;--bg:#f5f6fa;--card:#fff;--field:#fff;--ink:#111827;--mut:#5b6478;--line:#e6e9f2;--line2:#eef1f7;--soft:#eef1f8;--soft2:#e6ebf5;--skel:#e9ecf4;--skel2:#f6f7fb;--garis2:#dbe0ec;--garis-in:#cdd5e4;--biru-bg:#eef3ff;--biru-line:#cfdcff;--biru-ink:#3a52b8;--nota-bg:#fff7dc;--nota-line:#f3dc8a;--nota-ink:#5c4400;--merah-bg:#fde8e8;--merah-ink:#991b1b;--hijau-bg:#dcf5e4;--hijau-ink:#14532d;--kelabu-bg:#eceff4;--kelabu-ink:#3c4559;--stat2:#e3e5f3;--ok:#16a34a;--bad:#dc2626;color-scheme:light}
+:root[data-tema=gelap]{--navy:#3550c4;--tajuk:#dbe4ff;--kuning2:#3d3410;--kuning3:#2a2410;--bg:#0b1120;--card:#141c30;--field:#0f1628;--ink:#e8ecf6;--mut:#9aa6c2;--line:#26304a;--line2:#222b42;--soft:#1f2942;--soft2:#26304a;--skel:#1d263d;--skel2:#2a3550;--garis2:#34405e;--garis-in:#3a4766;--biru-bg:#18223d;--biru-line:#2c3b66;--biru-ink:#a9bbff;--nota-bg:#2f2810;--nota-line:#5e4e1a;--nota-ink:#f3dd9c;--merah-bg:#3d1b1b;--merah-ink:#ffb3b3;--hijau-bg:#14301f;--hijau-ink:#8fe3ab;--kelabu-bg:#232c42;--kelabu-ink:#c3cbe0;--stat2:#1c2850;--bad:#ff6b6b;color-scheme:dark}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html{touch-action:manipulation;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif}
+body{padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+body.tanpaNav{padding-bottom:0}
+button{font:inherit}
+.topbar{position:sticky;top:0;z-index:5;height:64px;padding:0 16px;padding-top:env(safe-area-inset-top);box-sizing:content-box;display:flex;align-items:center;gap:10px;background:var(--card);border-bottom:1px solid var(--line)}
+.topbar img{width:38px;height:36px;object-fit:contain}
+.jenama{flex:1;display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;border-radius:12px;-webkit-tap-highlight-color:transparent}
+.jenama:active{opacity:.7}
+.topbar .nama{font:800 19px Outfit,sans-serif;color:var(--tajuk)}
+.topbar .nama span{color:#c8241a}
+.pil{min-height:36px;padding:0 14px;border-radius:999px;border:0;background:var(--navy);color:#fff;font:600 13px Inter;cursor:pointer}
+.wrap{max-width:560px;margin:0 auto}
+h1{margin:0;font:800 34px/1.08 Outfit,sans-serif;color:var(--tajuk)}
+h2{margin:0;font:600 18px Outfit,sans-serif;color:var(--tajuk)}
+.mut{color:var(--mut);font-size:14px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:50px;padding:0 20px;border-radius:14px;border:0;font:600 16px Inter;cursor:pointer;background:var(--navy);color:#fff;text-decoration:none}
+.btn.alt{background:var(--card);color:var(--tajuk);border:1.5px solid var(--garis2)}
+.btn.kuning{background:var(--kuning);color:#232a5c}
+.btn.merah{background:var(--card);color:var(--bad);border:1.5px solid var(--bad)}
+.btn.kecil{min-height:40px;padding:0 14px;font-size:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+button:focus-visible,a:focus-visible{outline:3px solid var(--kuning);outline-offset:2px}
+.penuh{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:0 16px 14px}
+.nota{background:var(--nota-bg);border:1px solid var(--nota-line);color:var(--nota-ink);border-radius:12px;padding:12px 14px;font-size:14px}
+.err{color:var(--bad);font-size:14px;margin-top:8px;text-align:center}
+.hide{display:none!important}
+
+/* Utama */
+.hero{padding:28px 24px 0}
+.selfieBtn{display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px 0 12px}
+.bulat{width:196px;height:196px;border-radius:50%;border:0;background:var(--kuning);display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 14px var(--kuning3),0 18px 40px rgba(35,42,92,.22);cursor:pointer;padding:0}
+.bulat span{width:152px;height:152px;border-radius:50%;background:var(--navy);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;color:#fff;font:600 15px Inter}
+.bulat:disabled{opacity:.6}
+@media (prefers-reduced-motion:no-preference){.bulat:not(:disabled){animation:nadi 2.4s ease-in-out infinite}}
+@keyframes nadi{50%{box-shadow:0 0 0 22px var(--kuning3),0 18px 40px rgba(35,42,92,.22)}}
+.stats{display:flex;gap:10px;padding:18px 16px 0}
+.stat{flex:1;position:relative;display:block;padding:14px 34px 14px 14px;border-radius:16px;background:var(--kuning2);text-decoration:none;color:inherit;cursor:pointer;transition:transform .12s,box-shadow .2s;-webkit-tap-highlight-color:transparent}
+.stat:hover{box-shadow:0 6px 18px rgba(35,42,92,.12)}
+.stat:active{transform:scale(.97)}
+.stat .anak{position:absolute;right:12px;top:50%;margin-top:-9px;color:var(--tajuk);opacity:.6}
+.stat:nth-child(2){background:var(--stat2)}
+.stat b{display:block;font:800 24px Outfit;color:var(--tajuk)}
+.stat span{font-size:12px;color:var(--kelabu-ink)}
+
+/* Nav bawah */
+nav.bawah{position:fixed;left:0;right:0;bottom:0;z-index:6;height:76px;padding-bottom:env(safe-area-inset-bottom);box-sizing:content-box;background:var(--card);border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+nav.bawah a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;color:var(--mut);font-size:12px;text-decoration:none}
+nav.bawah a i{display:flex;padding:4px 14px;border-radius:999px}
+nav.bawah a.on{color:var(--tajuk);font-weight:600}
+nav.bawah a.on i{background:var(--kuning2)}
+
+/* Selfie (gaya Face ID) */
+.kamera{position:fixed;inset:0;z-index:20;background:#05070f;color:#fff;display:flex;flex-direction:column;align-items:center;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);overflow-y:auto}
+.kamera .atas{align-self:stretch;display:flex;align-items:center;gap:10px;padding:14px 16px}
+.bulatKecil{width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.14);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;flex:none}
+.cincin{position:relative;width:min(84vw,380px);aspect-ratio:1;margin-top:8px}
+.cincin video{position:absolute;inset:14px;width:calc(100% - 28px);height:calc(100% - 28px);border-radius:50%;object-fit:cover;transform:scaleX(-1);background:#000}
+.cincin svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.cincin .jejak{fill:none;stroke:#26304a;stroke-width:2.4}
+.cincin .isi{fill:none;stroke:var(--kuning);stroke-width:3;stroke-linecap:round;transition:stroke-dashoffset .25s,stroke .25s}
+.cincin.ok .isi{stroke:#22c55e}
+.cincin .tanda{position:absolute;inset:14px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(34,197,94,.35);opacity:0;transition:opacity .3s}
+.cincin.ok .tanda{opacity:1}
+.arahan{min-height:76px;padding:22px 24px 6px;text-align:center;font:600 24px/1.25 Outfit;display:flex;align-items:center;justify-content:center}
+.subArahan{color:#aab3c8;font-size:14px;text-align:center;padding:0 32px;min-height:22px}
+.mata{display:flex;gap:6px;justify-content:center;margin-top:14px}
+.mata i{width:10px;height:10px;border-radius:50%;background:#33405e}
+.mata i.on{background:var(--kuning)}
+.gagalBox{display:flex;flex-direction:column;gap:10px;align-items:stretch;width:min(86vw,320px);margin:18px 0 24px}
+@media (prefers-reduced-motion:no-preference){.cincin.tunggu .isi{animation:denyut 1.4s ease-in-out infinite}}
+@keyframes denyut{50%{opacity:.55}}
+
+/* Gambar Saya */
+.kepala{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:18px 16px 8px}
+.kepala h1{font-size:28px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:6px 16px 12px;scrollbar-width:none}
+.chips button{flex:none;min-height:36px;padding:0 14px;border-radius:999px;border:1.5px solid var(--garis2);background:var(--card);color:var(--tajuk);font:600 13px Inter;cursor:pointer;white-space:nowrap}
+.chips button.on{background:var(--navy);border-color:var(--navy);color:#fff}
+.lbl{font:600 13px Inter;color:var(--mut);padding:12px 16px 8px}
+.galeri.rata{grid-auto-rows:auto}
+.galeri.rata button{aspect-ratio:1}
+.galeri{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:calc(min(560px,100vw)/3);gap:2px}
+.galeri button{position:relative;padding:0;border:0;overflow:hidden;cursor:pointer;background:var(--skel)}
+.galeri button.besar{grid-column:span 2;grid-row:span 2}
+.galeri img{width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .3s}
+.galeri img.siap{opacity:1}
+.galeri .pct{position:absolute;left:8px;bottom:8px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.92);font-size:11px;font-weight:600;color:#232a5c}
+.galeri .hati{position:absolute;right:6px;top:6px;color:#fff;filter:drop-shadow(0 1px 2px rgba(0,0,0,.6))}
+@media (prefers-reduced-motion:no-preference){.galeri button:not(.ada){background:linear-gradient(90deg,var(--skel) 0,var(--skel2) 50%,var(--skel) 100%);background-size:200% 100%;animation:kilat 1.2s linear infinite}}
+@keyframes kilat{to{background-position:-200% 0}}
+.fab{position:fixed;right:16px;bottom:calc(96px + env(safe-area-inset-bottom));z-index:4;min-height:52px;padding:0 20px;border-radius:999px;border:0;background:var(--kuning);color:#232a5c;font:600 15px Inter;display:flex;align-items:center;gap:8px;box-shadow:0 10px 24px rgba(35,42,92,.25);cursor:pointer}
+.kosong{text-align:center;padding:48px 24px}
+.kosong .ikon{width:88px;height:88px;border-radius:50%;background:var(--kuning2);display:flex;align-items:center;justify-content:center;margin:0 auto 16px;color:var(--tajuk)}
+.padanan{margin:0 16px 12px;padding:12px 14px;background:var(--biru-bg);border:1px solid var(--biru-line);border-radius:14px}
+.padanan .tajukP{display:flex;justify-content:space-between;align-items:baseline;font:600 14px Inter;color:var(--tajuk)}
+.padanan .tajukP span{font-weight:500;color:var(--biru-ink)}
+.padanan .baris{display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;color:var(--tajuk);margin-top:6px}
+.padanan small{display:block;color:var(--mut);font-size:12px;margin-top:6px;line-height:1.4}
+#thr{-webkit-appearance:none;appearance:none;height:8px;border-radius:4px;background:linear-gradient(90deg,#232a5c,#5b7bef);outline:none}
+#thr::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;border-radius:50%;background:var(--card);border:4px solid #232a5c;box-shadow:0 2px 6px rgba(35,42,92,.35);cursor:pointer}
+#thr::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--card);border:4px solid #232a5c;cursor:pointer}
+input[type=range]{flex:1;accent-color:var(--tajuk)}
+
+/* Paparan penuh */
+.lihat{position:fixed;inset:0;z-index:30;background:#05070f;color:#fff;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);touch-action:pan-y}
+.lihat .atas{height:64px;padding:0 12px;display:flex;align-items:center;gap:8px}
+.lihat .tajuk{flex:1;text-align:center}
+.lihat .tajuk b{display:block;font:600 15px Outfit}
+.lihat .tajuk span{font-size:12px;color:#aab3c8}
+.pentas{flex:1;position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.bingkai{position:relative;max-width:100%;max-height:100%}
+.bingkai{overflow:hidden;border-radius:4px}
+.bingkai img{display:block;max-width:100vw;max-height:calc(100vh - 230px);transition:transform .25s,filter .35s ease,opacity .35s ease}
+.bingkai .kotak{position:absolute;border:3px solid var(--kuning);border-radius:10px}
+.pentas .nav{position:absolute;top:50%;margin-top:-22px}
+.pentas .kiri{left:8px}.pentas .kanan{right:8px}
+.muat{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;padding:9px 16px 9px 12px;border-radius:999px;background:rgba(10,14,30,.72);color:#fff;font:500 13px Inter;white-space:nowrap;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 6px 20px rgba(0,0,0,.25);animation:naik .25s ease}
+.muat.tengah{top:50%;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:14px;padding:22px 26px;border-radius:18px;font-size:14px}
+.muat .putar{width:18px;height:18px;border-radius:50%;border:2.5px solid rgba(255,255,255,.25);border-top-color:var(--kuning);animation:putar .8s linear infinite;flex:none}
+.muat.tengah .putar{width:34px;height:34px;border-width:3.5px}
+.muat.ralat .putar{display:none}
+.muat button{font:600 13px Inter;color:#232a5c;background:var(--kuning);border:0;border-radius:999px;padding:7px 14px;cursor:pointer}
+.lihat .petunjuk{text-align:center;font-size:12px;color:#aab3c8;padding:8px 0}
+.aksi{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 16px 20px}
+.aksi button{min-height:64px;border-radius:16px;border:0;font:600 13px Inter;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;cursor:pointer}
+.aksi .k1{background:#1f8f4e;color:#fff}.aksi .k2{background:var(--kuning);color:#232a5c}.aksi .k3{background:rgba(255,255,255,.12);color:#fff}
+.aksi .k3.on{color:var(--kuning)}
+
+/* Tentang & admin */
+.langkah{display:flex;gap:12px;align-items:flex-start;margin:8px 0}
+.langkah b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--navy);color:#fff;font-size:13px;display:flex;align-items:center;justify-content:center}
+.ikonT{display:inline-flex;vertical-align:middle;padding:1px 6px;border-radius:6px;background:var(--soft);font-weight:600;font-size:14px}
+ol{margin:6px 0 0;padding-left:22px}li{margin:4px 0}
+label.f{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;margin-bottom:12px}
+select,input[type=text],input[type=password]{min-height:46px;padding:0 12px;border-radius:10px;border:1.5px solid var(--garis-in);font:16px Inter;background:var(--field);color:var(--ink)}
+.bar{height:12px;background:var(--soft2);border-radius:6px;overflow:hidden;margin:10px 0}
+.bar div{height:100%;width:0;background:var(--navy);transition:width .2s}
+.astat{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 16px 14px}
+.astat div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px}
+.astat b{display:block;font:800 22px Outfit;color:var(--tajuk)}
+.folder{border-top:1px solid var(--line2);padding:12px 0}
+.senaraiFolder{max-height:62vh;overflow-y:auto;overscroll-behavior:contain;padding-right:4px;border-bottom:1px solid var(--line2)}
+.folder .tarikh{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:13px;color:var(--mut)}
+.folder .tarikh input{font:500 13px Inter;padding:6px 8px;border:1.5px solid var(--garis2);border-radius:8px;background:var(--card);color:var(--tajuk)}
+.chip{padding:3px 10px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.chip.aktif{background:var(--hijau-bg);color:var(--hijau-ink)}.chip.sembunyi{background:var(--kelabu-bg);color:var(--kelabu-ink)}
+.modal{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+.modal.on{display:flex}
+.modal .sheet{background:var(--card);width:100%;max-width:560px;border-radius:22px 22px 0 0;padding:22px 20px calc(22px + env(safe-area-inset-bottom))}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:4px;background:var(--soft);border-radius:12px;padding:4px;margin:12px 0 14px}
+.tabs button{min-height:40px;border:0;border-radius:9px;background:transparent;font:600 14px Inter;color:var(--mut);cursor:pointer}
+.tabs button.on{background:var(--card);color:var(--tajuk);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.lk{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line2)}
+.lk:first-child{border-top:0}
+.lk .no{flex:none;width:28px;height:28px;border-radius:50%;background:var(--navy);color:#fff;font:600 13px Inter;display:flex;align-items:center;justify-content:center}
+.lk .gb{flex:none;width:44px;height:44px;border-radius:12px;background:var(--soft);color:var(--tajuk);display:flex;align-items:center;justify-content:center}
+.lk p{margin:0;font-size:15px}.lk small{display:block;color:var(--mut);font-size:13px}
+.sheet .tutup{float:right}
+.muatBox{margin:0 16px 10px;padding:12px 14px;background:var(--card);border:1px solid var(--line);border-radius:14px}
+.muatBox .row{justify-content:space-between;font-size:14px}
+.muatBox b{color:var(--tajuk);font-weight:600}
+.muatBox .bar{height:8px;margin:8px 0 0}
+.muatBox .bar div{background:linear-gradient(90deg,var(--navy),var(--biru-ink));transition:width .35s}
+.gaGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:6px;margin-top:12px;align-content:start;overflow-y:auto;flex:1;min-height:0}
+.gaGrid button{position:relative;aspect-ratio:1;border:0;padding:0;border-radius:10px;overflow:hidden;background:var(--skel);cursor:pointer}
+.gaGrid img{width:100%;height:100%;object-fit:cover;display:block}
+.gaGrid span{position:absolute;left:6px;bottom:6px;padding:2px 7px;border-radius:6px;background:rgba(255,255,255,.92);font-size:11px;font-weight:600;color:#232a5c}
+.gaGrid span.kosong{background:var(--merah-bg);color:var(--merah-ink)}
+.bannerMajlis{margin:14px 16px 0;padding:12px 14px;border-radius:14px;background:var(--kuning2);color:var(--tajuk);display:flex;gap:10px;align-items:center;font-size:14px}
+.modal.tengah{align-items:center}
+.strip{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin:10px 0}
+.strip div{position:relative;aspect-ratio:1;border-radius:8px;overflow:hidden;background:var(--skel);animation:masuk .3s ease-out}
+.strip img{width:100%;height:100%;object-fit:cover;display:block}
+.strip span{position:absolute;right:3px;bottom:3px;padding:0 5px;border-radius:5px;background:rgba(255,255,255,.92);font-size:10px;font-weight:700;color:#232a5c}
+.strip span.kosong{background:var(--merah-bg);color:var(--merah-ink)}
+@keyframes masuk{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+.pusing{width:64px;height:64px;border-radius:50%;border:6px solid var(--kuning2);border-top-color:var(--tajuk);margin:0 auto 18px;animation:putar 0.9s linear infinite}
+@keyframes putar{to{transform:rotate(360deg)}}
+.skeleton{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px;margin-top:22px}
+.skeleton i{aspect-ratio:1;background:linear-gradient(90deg,var(--skel) 0,var(--skel2) 50%,var(--skel) 100%);background-size:200% 100%;animation:kilat 1.2s linear infinite}
+.btn,.pil,.bulatKecil,.chips button,.galeri button,.gaGrid button,.aksi button,.tabs button{transition:transform .08s ease,filter .15s}
+.btn:active:not(:disabled),.pil:active,.bulatKecil:active,.chips button:active,.galeri button:active,.gaGrid button:active,.aksi button:active:not(:disabled),.tabs button:active{transform:scale(.96);filter:brightness(.92)}
+.btn.sibuk{pointer-events:none;opacity:.85}
+.btn.sibuk::before{content:"";width:14px;height:14px;border:2px solid currentColor;border-right-color:transparent;border-radius:50%;animation:putar .7s linear infinite;flex:none}
+.jemput{position:fixed;left:12px;right:12px;bottom:calc(90px + env(safe-area-inset-bottom));z-index:15;max-width:540px;margin:0 auto;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px;box-shadow:0 14px 34px rgba(0,0,0,.28);display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.jemput img{width:48px;height:48px;border-radius:12px;flex:none}
+.jemput .teks{flex:1 1 180px}
+.jemput .teks b{display:block;color:var(--tajuk);font:600 16px Outfit}
+.jemput .teks small{color:var(--mut);font-size:13px}
+.jemput .row{flex:1 1 100%;justify-content:flex-end;gap:8px}
+@media (prefers-reduced-motion:no-preference){.jemput{animation:naik .35s ease-out}}
+@keyframes naik{from{transform:translateY(30px);opacity:0}to{transform:none;opacity:1}}
+.toast{position:fixed;left:50%;bottom:calc(100px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--navy);color:#fff;padding:10px 16px;border-radius:12px;font-size:14px;max-width:90vw;text-align:center}
+.offline{background:var(--merah-bg);color:var(--merah-ink);text-align:center;font-size:13px;padding:8px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div id="offline" class="offline hide">Tiada sambungan internet. Carian dan gambar perlukan internet.</div>
+<header class="topbar">
+  <a href="#" class="jenama" id="jenama" aria-label="CONVENT Photo – ke halaman utama">
+    <img src="logo.png" alt="">
+    <div class="nama">CONVENT <span>Photo</span></div>
+  </a>
+  <button id="btnTema" class="bulatKecil" style="background:var(--soft);color:var(--tajuk);margin-right:6px" aria-label="Tukar tema"></button>
+  <button id="btnPasangAtas" class="pil">Pasang</button>
+</header>
+
+<main class="wrap">
+  <!-- ========== UTAMA ========== -->
+  <section id="vUtama">
+    <div class="hero">
+      <div class="mut" id="hdrKecil">Kenangan sekolah anda</div>
+      <h1>Satu selfie,<br>semua gambar anda.</h1>
+    </div>
+    <div id="bannerMajlis" class="bannerMajlis hide" role="status">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M12 21s-7-6.2-7-11a7 7 0 0 1 14 0c0 4.8-7 11-7 11z"/><circle cx="12" cy="10" r="2.5"/></svg>
+      <div><b id="bannerNama"></b><div style="font-size:13px">Buat selfie untuk cari gambar anda di majlis ini.</div></div>
+    </div>
+    <div class="selfieBtn">
+      <button id="btnMula" class="bulat" aria-label="Mula selfie" disabled>
+        <span>
+          <svg width="54" height="54" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+          <em id="lblMula" style="font-style:normal">Memuatkan…</em>
+        </span>
+      </button>
+      <div class="mut" style="text-align:center;padding:0 40px;margin-top:14px;font-size:13px">Pandang kamera &amp; kelip mata. Selfie tidak disimpan.</div>
+      <div id="appNota" class="hide" style="margin:12px 20px 0;padding:12px 14px;border-radius:14px;background:var(--kuning2);color:var(--tajuk);font-size:13px;text-align:center">
+        Anda membuka link dalam app (WhatsApp / Telegram / FB). Kamera mungkin tersekat.<br>
+        <button id="btnSalinLink" class="btn kecil" style="margin-top:8px">Salin link &amp; buka dalam browser</button>
+      </div>
+      <div id="errUtama" class="err"></div>
+    </div>
+    <div class="stats" id="stats"></div>
+    <div id="kadSaya" class="card hide" style="margin-top:14px;display:flex;align-items:center;gap:12px">
+      <div style="flex:1"><b style="color:var(--tajuk)">Gambar Saya</b><div class="mut" id="kadSayaTeks"></div></div>
+      <a href="#saya" class="btn kecil">Buka</a>
+    </div>
+  </section>
+
+  <!-- ========== GAMBAR SAYA ========== -->
+  <section id="vSaya" class="hide">
+    <div class="kepala">
+      <div><h1>Gambar Saya</h1><div class="mut" id="sayaInfo"></div></div>
+      <button class="bulatKecil" style="background:var(--soft);color:var(--tajuk)" id="btnSelfieSemula" aria-label="Selfie semula">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
+      </button>
+    </div>
+    <div id="sayaAda">
+      <div id="muatBox" class="muatBox hide" role="status" aria-live="polite">
+        <div class="row"><b id="muatTeks">Mengumpul kenangan anda…</b><span class="mut" id="muatKira"></span></div>
+        <div class="bar"><div id="muatBar"></div></div>
+      </div>
+      <div class="chips" id="chips"></div>
+      <div class="padanan">
+        <div class="tajukP">Ketepatan padanan <span id="thrLbl">Sederhana</span></div>
+        <div class="baris">Ketat <input id="thr" type="range" min="0.38" max="0.62" step="0.01" value="0.50" aria-label="Ketepatan padanan"> Longgar</div>
+        <small>Ada gambar orang lain? Gerak ke <b>Ketat</b>. Gambar sendiri tercicir? Gerak ke <b>Longgar</b>.</small>
+      </div>
+      <div id="galeriSemua"></div>
+      <div style="height:24px"></div>
+    </div>
+    <div id="sayaMencari" class="kosong hide" role="status" aria-live="polite">
+      <div class="pusing" aria-hidden="true"></div>
+      <h2>Mencari gambar anda…</h2>
+      <p class="mut" id="mencariTeks">Membandingkan muka anda dengan gambar majlis</p>
+      <div class="skeleton" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+    <div id="sayaKosong" class="kosong hide">
+      <div class="ikon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg></div>
+      <h2 id="kosongTajuk">Belum ada gambar</h2>
+      <p class="mut" id="kosongTeks">Buat selfie dahulu dan semua gambar anda akan muncul di sini.</p>
+      <a href="#" class="btn">Mula selfie</a>
+    </div>
+  </section>
+
+  <!-- ========== GALERI ========== -->
+  <section id="vGaleri" class="hide">
+    <div class="kepala"><div><h1>Galeri</h1><div class="mut" id="gInfo">Semua gambar majlis sekolah</div></div></div>
+    <div class="chips" id="gChips"></div>
+    <div id="gGrid" class="galeri rata"></div>
+    <div id="gKosong" class="kosong hide"><h2 id="gKosongTajuk">Memuatkan…</h2><p class="mut" id="gKosongTeks"></p></div>
+    <div id="gHujung" style="height:1px"></div>
+    <div id="gMuatBawah" class="mut hide" role="status" style="display:flex;align-items:center;justify-content:center;gap:10px;padding:18px 16px;font-size:14px"><div class="pusing" style="width:22px;height:22px;margin:0;border-width:3px" aria-hidden="true"></div>Memuatkan lagi gambar…</div>
+    <p id="gTamat" class="mut hide" style="text-align:center;font-size:13px;padding:14px 16px">Semua gambar telah dipaparkan</p>
+  </section>
+
+  <!-- ========== TENTANG ========== -->
+  <section id="vTentang" class="hide">
+    <div class="kepala"><h1>Tentang</h1></div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">Apa itu CONVENT Photo?</h2>
+      <p class="mut" style="margin:0">App kenangan SMK Convent Klang. Buat satu selfie dan app akan cari semua gambar majlis sekolah yang ada muka anda.</p>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">Privasi</h2>
+      <ul style="margin:0;padding-left:20px" class="mut">
+        <li>Selfie diproses dalam telefon anda dan <b>tidak disimpan</b>.</li>
+        <li>Hanya gambar langsung dari kamera diterima.</li>
+        <li>"Gambar Saya" disimpan dalam telefon ini sahaja.</li>
+      </ul>
+      <button id="btnLupa" class="btn alt kecil" style="margin-top:12px">Padam "Gambar Saya" dari telefon ini</button>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">Tema</h2>
+      <div class="tabs" role="radiogroup" aria-label="Tema" style="grid-template-columns:repeat(3,1fr);margin-bottom:0">
+        <button data-tema="auto" role="radio">Auto</button>
+        <button data-tema="cerah" role="radio">Cerah</button>
+        <button data-tema="gelap" role="radio">Gelap</button>
+      </div>
+      <p class="mut" style="margin:8px 0 0;font-size:13px">Auto = ikut tetapan telefon.</p>
+    </div>
+    <div id="kadPasang" class="card">
+      <h2 style="margin-bottom:6px">Pasang app di telefon</h2>
+      <p class="mut" style="margin:0 0 12px">Pasang sekali, kemudian buka terus dari skrin utama seperti app biasa.</p>
+      <button id="btnCaraPasang" class="btn kuning penuh">Lihat cara pasang</button>
+    </div>
+    <div class="card">
+      <h2 style="margin-bottom:6px">Versi app</h2>
+      <p class="mut" style="margin:0 0 12px" id="versiTeks"></p>
+      <button id="btnSemakVersi" class="btn alt kecil">Semak kemas kini</button>
+    </div>
+    <p style="text-align:center"><a href="#admin" class="mut" style="display:inline-flex;align-items:center;min-height:44px;padding:0 12px">Log masuk admin</a></p>
+  </section>
+
+  <!-- ========== ADMIN ========== -->
+  <section id="vAdmin" class="hide">
+    <div class="kepala"><h1>Admin</h1><a href="#" class="btn alt kecil">← Kembali</a></div>
+    <div id="admMuatan" class="card hide" style="text-align:center">
+      <p class="mut" id="admMuatanTeks" style="margin:0">Memuatkan halaman admin…</p>
+      <button id="admCubaLagi" class="btn alt kecil hide" style="margin-top:10px">Cuba lagi</button>
+    </div>
+    <div id="admLogin" class="card">
+      <label class="f">Password admin<input id="admPw" type="password" autocomplete="current-password"></label>
+      <button id="btnLogin" class="btn penuh">Log masuk</button>
+      <div id="errLogin" class="err"></div>
+    </div>
+    <div id="admPanel" class="hide">
+      <div class="astat" id="admStats"></div>
+      <div id="imbasCard" class="card hide">
+        <h2 id="imbasTajuk">Sedang diimbas</h2>
+        <div class="bar"><div id="imbasBar"></div></div>
+        <p class="mut" id="imbasTeks"></p>
+        <div id="imbasStrip" class="strip" aria-label="Gambar yang baru siap"></div>
+        <p class="nota">Tips supaya laju: guna laptop dengan pengecas, biarkan tab ini di depan (jangan tukar tab), dan guna Wi-Fi yang stabil. Kalau terhenti, ulang semula — gambar yang siap tidak diulang.</p>
+        <button id="btnHenti" class="btn alt kecil">Henti</button>
+      </div>
+      <div class="card">
+        <h2 style="margin-bottom:4px">Tambah gambar</h2>
+        <div class="tabs" role="tablist">
+          <button id="tabLaptop" class="on" role="tab" aria-selected="true">Dari laptop</button>
+          <button id="tabLink" role="tab" aria-selected="false">Dari link Google Drive</button>
+        </div>
+        <div id="panelLaptop">
+        <p class="mut" style="margin:0 0 12px">Pilih gambar dari laptop. Gambar dikecilkan (1600px), diimbas dan disimpan ke Google Drive — terus boleh dicari. <b>Cara paling laju.</b></p>
+        <label class="f">Majlis<select id="upMajlis"></select></label>
+        <label class="f hide" id="upBaruWrap">Nama majlis baru<input id="upBaru" type="text" placeholder="Contoh: Hari Kantin 2026"></label>
+        <div class="row">
+          <label class="btn kuning">Pilih gambar<input id="upFail" type="file" accept="image/*" multiple hidden></label>
+          <label class="btn alt">Pilih folder<input id="upFolder" type="file" webkitdirectory multiple hidden></label>
+        </div>
+        <div id="errUpload" class="err"></div>
+      
+        </div>
+        <div id="panelLink" class="hide">
+        <p class="mut" style="margin:0 0 12px">Untuk gambar yang sudah ada dalam Google Drive. App akan imbas semua gambar dalam folder (termasuk subfolder).</p>
+        <label class="f">Link folder Google Drive<input id="inLink" type="text" placeholder="https://drive.google.com/drive/folders/…"></label>
+        <label class="f">Nama majlis (kosong = guna nama folder)<input id="inNama" type="text" placeholder="Contoh: Hari Sukan 2025"></label>
+        <button id="btnTambah" class="btn penuh">Tambah &amp; mula imbas</button>
+        <div id="errTambah" class="err"></div>
+        <p class="mut" id="akaunNota" style="margin-bottom:0"></p>
+      
+        </div>
+      </div>
+      <div class="card">
+        <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">Folder majlis</h2><span class="mut" id="admBilFolder" style="font-size:13px"></span></div>
+        <p class="mut" style="font-size:12px;margin:4px 0 8px">Terbaru di atas, ikut tarikh majlis (atau tarikh ditambah jika tiada tarikh).</p>
+        <div id="admRows" class="senaraiFolder"></div>
+      </div>
+      <div class="card" id="ruangCard">
+        <div class="row" style="justify-content:space-between;flex-wrap:nowrap"><h2 style="margin:0">Ruang storan</h2><button id="btnRuang" class="btn alt kecil">Semak semula</button></div>
+        <div id="ruangIsi" class="mut" style="margin-top:10px">Mengira…</div>
+      </div>
+      <p style="text-align:center"><button id="btnKeluar" class="btn alt kecil">Log keluar admin</button></p>
+    </div>
+  </section>
+</main>
+
+<nav class="bawah" id="navBawah">
+  <a href="#" data-v="vUtama"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11l9-7 9 7"/><path d="M5 10v10h14V10"/></svg></i>Utama</a>
+  <a href="#saya" data-v="vSaya"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></i>Gambar Saya</a>
+  <a href="#galeri" data-v="vGaleri"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="9" cy="10" r="2"/><path d="M21 16l-5-5-9 8"/></svg></i>Galeri</a>
+  <a href="#tentang" data-v="vTentang"><i><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5"/><path d="M12 8h.01"/></svg></i>Tentang</a>
+</nav>
+
+<!-- Kamera selfie -->
+<div id="kamera" class="kamera hide" role="dialog" aria-label="Selfie live">
+  <div class="atas">
+    <button id="btnBatal" class="bulatKecil" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    <div style="flex:1;text-align:center;font:600 17px Outfit">Selfie</div>
+    <div style="width:44px"></div>
+  </div>
+  <div class="cincin" id="cincin">
+    <video id="video" playsinline muted></video>
+    <svg viewBox="0 0 100 100" aria-hidden="true"><circle class="jejak" cx="50" cy="50" r="46" stroke-width="2.2"/><circle id="cincinIsi" class="isi" cx="50" cy="50" r="46" stroke-width="2.6" stroke-dasharray="289" stroke-dashoffset="289"/></svg>
+    <div class="tanda"><svg width="72" height="72" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg></div>
+  </div>
+  <div id="camMsg" class="arahan" aria-live="polite">Menyediakan kamera…</div>
+  <div id="camSub" class="subArahan">Pegang telefon pada paras mata</div>
+  <div id="gagalBox" class="gagalBox hide">
+    <button id="btnCubaLagi" class="btn kuning">Cuba lagi</button>
+    <button id="btnBukaBrowser" class="btn hide" style="background:#fff;color:#232a5c">Buka dalam Chrome / Safari</button>
+    <button id="btnTutupKamera" class="btn alt" style="background:transparent;color:#fff;border-color:#3a4560">Tutup</button>
+  </div>
+</div>
+
+<!-- Paparan penuh -->
+<div id="lihat" class="lihat hide" role="dialog" aria-label="Lihat gambar">
+  <div class="atas">
+    <button id="lTutup" class="bulatKecil" aria-label="Tutup"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    <div class="tajuk"><b id="lMajlis"></b><span id="lKira"></span></div>
+    <div style="width:44px"></div>
+  </div>
+  <div class="pentas" id="pentas">
+    <div class="bingkai"><img id="lImg" alt="Gambar penuh"><div id="lKotak" class="kotak hide"></div></div>
+    <div id="lMuat" class="muat hide" role="status" aria-live="polite"><span class="putar" aria-hidden="true"></span><span id="lMuatTeks">Memuatkan…</span><button id="lCuba" class="hide">Cuba lagi</button></div>
+    <button class="bulatKecil nav kiri" id="lPrev" aria-label="Sebelum"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg></button>
+    <button class="bulatKecil nav kanan" id="lNext" aria-label="Seterusnya"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg></button>
+  </div>
+  <div class="petunjuk">Leret kiri / kanan · leret ke bawah untuk tutup</div>
+  <div class="aksi">
+    <button class="k1" id="lKongsi"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.6"/><path d="M8.2 13.2l7.6 4.6"/></svg>Kongsi</button>
+    <button class="k2" id="lMuatTurun"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg>Muat turun</button>
+    <button class="k3" id="lHati"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg><span>Kegemaran</span></button>
+  </div>
+</div>
+
+<div id="sah" class="modal"><div class="sheet"><h2 id="sahTajuk">Pasti?</h2><p class="mut" id="sahTeks"></p><div class="row"><button id="sahYa" class="btn merah">Ya</button><button id="sahTidak" class="btn alt">Batal</button></div></div></div>
+<div id="panduan" class="modal" role="dialog" aria-modal="true" aria-labelledby="pTajuk">
+  <div class="sheet" style="max-height:92vh;overflow-y:auto">
+    <button class="bulatKecil tutup" id="pTutup" style="background:var(--soft);color:var(--tajuk)" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    <h2 id="pTajuk" style="font-size:22px">Cara pasang app</h2>
+    <p class="mut" style="margin:4px 0 0">Ikon CONVENT Photo akan muncul di skrin utama telefon.</p>
+    <button id="btnPasangTerus" class="btn kuning penuh hide" style="margin-top:14px">Pasang terus sekarang</button>
+    <div class="tabs" role="tablist">
+      <button id="tabAndroid" role="tab">Android</button>
+      <button id="tabIos" role="tab">iPhone / iPad</button>
+    </div>
+    <div id="pAndroid">
+      <div class="lk"><span class="no">1</span><div style="flex:1"><p>Buka link app dalam <b>Google Chrome</b></p><small>Jika dibuka dari WhatsApp, tekan ⋮ dan pilih "Buka dalam Chrome".</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3.5"/><path d="M12 8.5h8.5M8.97 13.75 4.7 6.4M15.03 13.75 10.8 21"/></svg></span></div>
+      <div class="lk"><span class="no">2</span><div style="flex:1"><p>Tekan menu <b>⋮</b> di penjuru kanan atas</p><small>Tiga titik menegak di sebelah alamat laman.</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="12" cy="19" r="2"/></svg></span></div>
+      <div class="lk"><span class="no">3</span><div style="flex:1"><p>Pilih <b>Add to Home screen</b> atau <b>Install app</b></p><small>Dalam Bahasa Melayu: "Tambah ke skrin utama" / "Pasang apl".</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2.5"/><path d="M12 8v6M9 11h6"/></svg></span></div>
+      <div class="lk"><span class="no">4</span><div style="flex:1"><p>Tekan <b>Install</b> / <b>Add</b></p><small>Siap! Buka app dari ikon logo sekolah di skrin utama.</small></div><span class="gb"><img src="icon-192.png" alt="" style="width:32px;height:32px;border-radius:8px"></span></div>
+    </div>
+    <div id="pIos" class="hide">
+      <div class="lk"><span class="no">1</span><div style="flex:1"><p>Buka link app dalam <b>Safari</b></p><small>Chrome dan WhatsApp di iPhone tidak boleh pasang app. Salin link dan tampal dalam Safari.</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></span></div>
+      <div class="lk"><span class="no">2</span><div style="flex:1"><p>Tekan butang <b>Share</b></p><small>Ikon kotak dengan anak panah ke atas, di bawah skrin (atau di atas pada iPad).</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M6 11H5v10h14V11h-1"/></svg></span></div>
+      <div class="lk"><span class="no">3</span><div style="flex:1"><p>Skrol ke bawah, pilih <b>Add to Home Screen</b></p><small>Dalam Bahasa Melayu: "Tambah ke Skrin Utama".</small></div><span class="gb"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="3"/><path d="M12 8v8M8 12h8"/></svg></span></div>
+      <div class="lk"><span class="no">4</span><div style="flex:1"><p>Tekan <b>Add</b> di penjuru kanan atas</p><small>Siap! Buka app dari ikon logo sekolah di skrin utama.</small></div><span class="gb"><img src="icon-192.png" alt="" style="width:32px;height:32px;border-radius:8px"></span></div>
+    </div>
+    <button id="pSalin" class="btn alt penuh" style="margin-top:12px">Salin link app</button>
+  </div>
+</div>
+<div id="sedia" class="modal" role="dialog" aria-modal="true" aria-labelledby="sediaTajuk">
+  <div class="sheet" style="text-align:center">
+    <div style="width:64px;height:64px;border-radius:50%;background:var(--kuning2);color:var(--tajuk);display:flex;align-items:center;justify-content:center;margin:0 auto 12px"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11"/><path d="M7 10l5 5 5-5"/><path d="M5 20h14"/></svg></div>
+    <h2 id="sediaTajuk">Gambar sedia</h2>
+    <p class="mut" id="sediaTeks" style="margin:6px 0 14px"></p>
+    <button id="btnSimpanGaleri" class="btn kuning penuh">Simpan ke galeri</button>
+    <button id="btnSediaBatal" class="btn alt penuh" style="margin-top:8px">Batal</button>
+  </div>
+</div>
+<div id="galeriAdm" class="modal" role="dialog" aria-modal="true" aria-labelledby="gaTajuk">
+  <div class="sheet" style="max-width:960px;height:92vh;display:flex;flex-direction:column">
+    <div class="row" style="justify-content:space-between;flex-wrap:nowrap">
+      <div><h2 id="gaTajuk">Galeri</h2><div class="mut" id="gaInfo"></div></div>
+      <button class="bulatKecil" id="gaTutup" style="background:var(--soft);color:var(--tajuk)" aria-label="Tutup"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>
+    </div>
+    <div id="gaGrid" class="gaGrid"></div>
+    <button id="gaLagi" class="btn alt penuh hide" style="margin-top:10px">Muat lagi</button>
+  </div>
+</div>
+<div id="gaLihat" class="modal tengah" role="dialog" aria-modal="true" style="z-index:45;background:rgba(0,0,0,.88)">
+  <div style="max-width:94vw;text-align:center;color:#fff">
+    <img id="gaImg" alt="Pratonton gambar" style="max-width:94vw;max-height:76vh;border-radius:10px;display:block;margin:0 auto">
+    <p id="gaKet" style="margin:10px 0"></p>
+    <button id="gaLihatTutup" class="btn alt">Tutup</button>
+  </div>
+</div>
+<div id="qrModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="qrTajuk">
+  <div class="sheet" style="text-align:center">
+    <h2 id="qrTajuk">Kod QR</h2>
+    <p class="mut" style="margin:4px 0 0">Imbas kod ini untuk cari gambar anda di majlis ini.</p>
+    <div id="qrBox" style="width:min(240px,70vw);aspect-ratio:1;margin:14px auto"></div>
+    <p class="mut" id="qrLink" style="word-break:break-all;font-size:12px;margin:0 0 12px"></p>
+    <div class="row" style="justify-content:center">
+      <button id="qrMuat" class="btn kuning">Muat turun QR</button>
+      <button id="qrCetak" class="btn alt">Cetak poster</button>
+    </div>
+    <button id="qrTutup" class="btn alt penuh" style="margin-top:8px">Tutup</button>
+  </div>
+</div>
+<div id="jemputPasang" class="jemput hide" role="dialog" aria-labelledby="jpTajuk">
+  <img src="icon-192.png" alt="">
+  <div class="teks"><b id="jpTajuk">Pasang CONVENT Photo?</b><small>Buka terus dari skrin utama telefon, tak perlu cari link lagi.</small></div>
+  <div class="row"><button id="jpNanti" class="btn alt kecil">Nanti</button><button id="jpCara" class="btn kuning kecil">Tunjuk cara</button></div>
+</div>
+<div id="versiBaru" class="jemput hide" role="dialog" aria-labelledby="vbTajuk" style="z-index:16">
+  <img src="icon-192.png" alt="">
+  <div class="teks"><b id="vbTajuk">Versi baru tersedia</b><small>Kemas kini untuk dapat ciri terkini app.</small></div>
+  <div class="row"><button id="vbNanti" class="btn alt kecil">Nanti</button><button id="vbKemas" class="btn kuning kecil">Kemas kini</button></div>
+</div>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script>
+{
+/* =========================================================
+   TETAPAN: URL Web App Apps Script
+   ========================================================= */
+const API_URL = 'TAMPAL_LINK_EXEC_DI_SINI';
+
+const MODEL = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/model/';
+const SCALE = 300;
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const simpan = (k, v) => { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} };
+const baca = (k, d) => { try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } };
+
+const MASA_API = { cari: 90000, binaIndeks: 300000, simpanBanyak: 120000, uploadGambar: 120000, belum: 300000, ruang: 120000 };
+async function api(action, data = {}) {
+  if (!navigator.onLine) throw new Error('Tiada sambungan internet.');
+  const ac = 'AbortController' in window ? new AbortController() : null;
+  const tm = ac ? setTimeout(() => ac.abort(), MASA_API[action] || 60000) : 0;
+  let r;
+  try { r = await fetch(API_URL, { method: 'POST', body: JSON.stringify({ action, ...data }), signal: ac ? ac.signal : undefined }); }
+  catch (e) { throw new Error(e.name === 'AbortError' ? 'Pelayan lambat menjawab. Cuba sebentar lagi.' : 'Sambungan terputus. Semak internet dan cuba lagi.'); }
+  finally { clearTimeout(tm); }
+  let j;
+  try { j = await r.json(); }
+  catch (e) { throw new Error('Pelayan sibuk (ramai pengguna). Cuba lagi dalam 1 minit.'); }
+  if (!j.ok) throw new Error(/Lock|timeout|Service invoked too many|quota|Exceeded/i.test(j.error || '') ? 'Pelayan sibuk (ramai pengguna). Cuba lagi dalam 1 minit.' : (j.error || 'Ralat pelayan'));
+  return j.data;
+}
+let toastT;
+function toast(m) { const t = $('toast'); t.textContent = m; t.classList.remove('hide'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.add('hide'), 2600); }
+const kemasOffline = () => $('offline').classList.toggle('hide', navigator.onLine);
+addEventListener('online', kemasOffline); addEventListener('offline', kemasOffline); kemasOffline();
+
+let dalamBingkai = false; try { dalamBingkai = window.self !== window.top; } catch (e) { dalamBingkai = true; }
+
+/* ---------- Navigasi ---------- */
+const VIEWS = { '': 'vUtama', '#saya': 'vSaya', '#galeri': 'vGaleri', '#tentang': 'vTentang', '#admin': 'vAdmin' };
+function route() {
+  const v = VIEWS[location.hash] || 'vUtama';
+  Object.values(VIEWS).forEach(x => $(x).classList.toggle('hide', x !== v));
+  const tanpaNav = v === 'vAdmin';
+  $('navBawah').classList.toggle('hide', tanpaNav); document.body.classList.toggle('tanpaNav', tanpaNav);
+  document.querySelectorAll('nav.bawah a').forEach(a => a.classList.toggle('on', a.dataset.v === v));
+  if (v === 'vSaya') renderSaya();
+  if (v === 'vGaleri') bukaGaleriAwam();
+  if (v === 'vUtama') renderKadSaya();
+  if (v === 'vAdmin') {
+    if (token && $('admPanel').classList.contains('hide')) {
+      $('admLogin').classList.add('hide'); $('admMuatan').classList.remove('hide');
+      $('admMuatanTeks').textContent = 'Memuatkan halaman admin…'; $('admCubaLagi').classList.add('hide');
+    }
+    if (token) admMuat();
+  }
+  scrollTo(0, 0);
+}
+addEventListener('hashchange', route);
+
+/* ---------- Model muka ---------- */
+let modelSedia = false;
+const FACEAPI_JS = 'https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.15/dist/face-api.js';
+function muatJs(src) { return new Promise((ok, no) => { const sk = document.createElement('script'); sk.src = src; sk.onload = ok; sk.onerror = () => no(new Error('Gagal muat ' + src)); document.head.appendChild(sk); }); }
+// Pengesan besar (SSD, ~5 MB) hanya untuk admin imbas gambar & sandaran — pengguna biasa tidak perlu muat
+let ssdJanji = null;
+function pastiSsd() {
+  if (faceapi.nets.ssdMobilenetv1.isLoaded) return Promise.resolve();
+  if (!ssdJanji) { ssdJanji = faceapi.nets.ssdMobilenetv1.loadFromUri(MODEL); ssdJanji.catch(() => { ssdJanji = null; }); }
+  return ssdJanji;
+}
+async function muatModel() {
+  if (!window.faceapi) await muatJs(FACEAPI_JS);
+  try { await faceapi.tf.setBackend('webgl'); } catch (e) {}
+  await faceapi.tf.ready();
+  await Promise.all([
+    faceapi.nets.tinyFaceDetector.loadFromUri(MODEL),
+    faceapi.nets.faceLandmark68Net.loadFromUri(MODEL),
+    faceapi.nets.faceRecognitionNet.loadFromUri(MODEL)
+  ]);
+  modelSedia = true;
+}
+const tinyOpt = () => new faceapi.TinyFaceDetectorOptions({ inputSize: 320, scoreThreshold: 0.5 });
+const ssdOpt = c => new faceapi.SsdMobilenetv1Options({ minConfidence: c });
+function kuantum(desc) {
+  const q = new Int8Array(128);
+  for (let i = 0; i < 128; i++) q[i] = Math.max(-127, Math.min(127, Math.round(desc[i] * SCALE)));
+  let s = ''; new Uint8Array(q.buffer).forEach(b => s += String.fromCharCode(b));
+  return btoa(s);
+}
+const dist = (a, b) => { let s = 0; for (let i = 0; i < 128; i++) { const d = a[i] - b[i]; s += d * d; } return Math.sqrt(s); };
+
+/* ================= SELFIE LIVE (MediaPipe + kelip mata) ================= */
+const MP_VER = '1.2.2';
+const MP_MODEL = 'https://storage.googleapis.com/mediapipe-models/face_landmarker/face_landmarker/float16/1/face_landmarker.task';
+let stream = null, running = false, landmarker = null, landmarkerJanji = null;
+const say = (t, sub) => { $('camMsg').textContent = t; if (sub !== undefined) $('camSub').textContent = sub; };
+const KELILING = 289;
+function cincin(p, keadaan) {
+  $('cincinIsi').style.strokeDashoffset = KELILING * (1 - Math.max(0, Math.min(1, p)));
+  $('cincin').className = 'cincin' + (keadaan ? ' ' + keadaan : '');
+}
+const getar = ms => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+function sediaLandmarker() {
+  if (landmarker) return Promise.resolve(landmarker);
+  if (landmarkerJanji) return landmarkerJanji;
+  landmarkerJanji = (async () => {
+    const v = await import(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/vision_bundle.mjs`);
+    const files = await v.FilesetResolver.forVisionTasks(`https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@${MP_VER}/wasm`);
+    const buat = delegate => v.FaceLandmarker.createFromOptions(files, {
+      baseOptions: { modelAssetPath: MP_MODEL, delegate },
+      runningMode: 'VIDEO', numFaces: 2, outputFaceBlendshapes: true
+    });
+    try { landmarker = await buat('GPU'); } catch (e) { landmarker = await buat('CPU'); }
+    return landmarker;
+  })();
+  landmarkerJanji.catch(() => { landmarkerJanji = null; });
+  return landmarkerJanji;
+}
+
+// Ukur kedudukan muka daripada titik-titik muka (0..1)
+function ukurMuka(lm) {
+  let x0 = 1, x1 = 0, y0 = 1, y1 = 0;
+  for (const p of lm) { if (p.x < x0) x0 = p.x; if (p.x > x1) x1 = p.x; if (p.y < y0) y0 = p.y; if (p.y > y1) y1 = p.y; }
+  const hidung = lm[1], kiri = lm[234], kanan = lm[454];
+  const a = Math.min(kiri.x, kanan.x), b = Math.max(kiri.x, kanan.x);
+  const yaw = (hidung.x - a) / Math.max(1e-6, b - a) - 0.5;  // 0 = pandang depan
+  return { lebar: x1 - x0, cx: (x0 + x1) / 2, cy: (y0 + y1) / 2, yaw };
+}
+const skor = (bs, nama) => { const c = bs && bs.categories.find(k => k.categoryName === nama); return c ? c.score : 0; };
+
+// Cap jari muka dari kamera. Guna pengesan "tiny" (laju, sesuai telefon lemah & browser WhatsApp),
+// pengesan besar hanya sebagai sandaran bila telefon ada GPU (WebGL).
+const capKanvas = document.createElement('canvas');
+async function capJari() {
+  const v = $('video'), k = Math.min(1, 480 / Math.max(v.videoWidth || 480, v.videoHeight || 480));
+  capKanvas.width = Math.round((v.videoWidth || 480) * k); capKanvas.height = Math.round((v.videoHeight || 480) * k);
+  capKanvas.getContext('2d').drawImage(v, 0, 0, capKanvas.width, capKanvas.height);
+  let d = await faceapi.detectSingleFace(capKanvas, new faceapi.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.35 })).withFaceLandmarks().withFaceDescriptor();
+  if (!d && faceapi.tf.getBackend() === 'webgl' && faceapi.nets.ssdMobilenetv1.isLoaded) d = await faceapi.detectSingleFace(capKanvas, ssdOpt(0.4)).withFaceLandmarks().withFaceDescriptor();
+  return d ? d.descriptor : null;
+}
+
+async function bukaKamera() {
+  if (stream) return true;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 640 } }, audio: false });
+  } catch (e) {
+    if (dalamBingkai) {
+      $('errUtama').innerHTML = 'Kamera disekat dalam halaman ini.<br><a class="btn kuning" style="margin-top:10px" href="' + esc(location.href.split('#')[0]) + '" target="_blank" rel="noopener">Buka app penuh untuk selfie</a>';
+    } else $('errUtama').textContent = 'Kamera tidak dapat dibuka. Benarkan akses kamera dalam tetapan browser.';
+    return false;
+  }
+  const v = $('video'); v.srcObject = stream; await v.play();
+  return true;
+}
+
+async function mulaSelfie() {
+  $('errUtama').textContent = '';
+  // Kejutkan Apps Script & muatkan indeks sementara pengguna buat selfie
+  api('sedia').catch(e => { if (tiadaTindakan(e)) api('info').catch(() => {}); });
+  if (location.hash) location.hash = '';
+  $('kamera').classList.remove('hide'); $('gagalBox').classList.add('hide');
+  cincin(0, ''); say('Membuka kamera…', 'Tekan "Benarkan / Allow" jika diminta');
+  const tamat = (ms, janji) => Promise.race([janji, new Promise((_, no) => setTimeout(() => no(new Error('lambat')), ms))]);
+  let kameraOk = false;
+  try { kameraOk = await tamat(20000, bukaKamera()); }
+  catch (e) {
+    $('kamera').classList.add('hide');
+    $('errUtama').innerHTML = 'Kamera tidak terbuka.' + (dalamApp ? ' Buka link ini dalam <b>' + (ios ? 'Safari' : 'Chrome') + '</b>.' : ' Benarkan akses kamera dan cuba lagi.');
+    return;
+  }
+  if (!kameraOk) { $('kamera').classList.add('hide'); return; }
+  if (!landmarker) say('Menyediakan pengesan muka…', 'Kali pertama sahaja — mungkin 10–20 saat bergantung internet');
+  try { await tamat(60000, sediaLandmarker()); }
+  catch (e) { return gagal(e.message === 'lambat' ? 'Internet terlalu perlahan. Cuba di tempat Wi-Fi / line lebih baik.' : 'Pengesan muka gagal dimuatkan. Semak internet dan cuba lagi.'); }
+  running = true;
+  jalanSelfie().catch(e => { console.warn(e); if (running) gagal('Ralat kamera. Cuba lagi.'); });
+}
+
+async function jalanSelfie() {
+  const v = $('video');
+  const mula = Date.now();
+  let tahap = 'posisi', stabil = 0, d1 = null, mataTutup = false, bukaLepas = 0, akhirT = -1;
+  while (running) {
+    if (Date.now() - mula > 45000) return gagal(tahap === 'kelip' ? 'Kelipan mata tidak dikesan. Tutup mata penuh sekejap, kemudian buka.' : 'Masa tamat. Cuba di tempat lebih terang, pegang telefon pada paras mata.');
+    await new Promise(r => requestAnimationFrame(r));
+    if (v.readyState < 2 || v.currentTime === akhirT) continue;
+    akhirT = v.currentTime;
+    const r = landmarker.detectForVideo(v, performance.now());
+    const muka = r.faceLandmarks || [];
+    if (!muka.length) { say('Letakkan muka dalam bulatan', 'Pastikan muka cukup terang'); stabil = 0; cincin(tahap === 'kelip' ? 0.5 : 0, ''); continue; }
+    const m = ukurMuka(muka[0]);
+    if (muka.length > 1 && ukurMuka(muka[1]).lebar > m.lebar * 0.6) { say('Hanya satu muka sahaja', 'Pastikan tiada orang lain di belakang'); stabil = 0; continue; }
+    let masalah = '';
+    if (m.lebar < 0.22) masalah = 'Dekatkan sedikit';
+    else if (m.lebar > 0.85) masalah = 'Jauhkan sedikit';
+    else if (Math.abs(m.cx - 0.5) > 0.16 || Math.abs(m.cy - 0.5) > 0.18) masalah = 'Letakkan muka di tengah bulatan';
+    else if (Math.abs(m.yaw) > 0.12) masalah = 'Pandang terus ke kamera';
+    const bs = (r.faceBlendshapes || [])[0];
+    const kelip = Math.max(skor(bs, 'eyeBlinkLeft'), skor(bs, 'eyeBlinkRight'));
+    const kelipMin = Math.min(skor(bs, 'eyeBlinkLeft'), skor(bs, 'eyeBlinkRight'));
+
+    if (tahap === 'posisi') {
+      if (masalah) { say(masalah, ''); stabil = Math.max(0, stabil - 2); cincin(stabil / 24 * 0.5, 'tunggu'); continue; }
+      if (kelip > 0.45) continue;                       // tunggu mata terbuka
+      stabil++; say('Bagus! Tahan sekejap…', ''); cincin(Math.min(0.5, stabil / 24 * 0.5), 'tunggu');
+      if (stabil >= 12) {
+        say('Mengimbas muka…', 'Jangan bergerak sekejap');
+        d1 = await capJari();
+        if (!running) return;
+        if (!d1) { stabil = 0; say('Muka belum jelas', 'Cari tempat lebih terang, pandang terus ke kamera'); await new Promise(r => setTimeout(r, 900)); continue; }
+        tahap = 'kelip'; cincin(0.5, 'tunggu'); getar(20);
+        say('Sekarang, kelip mata', 'Tutup dan buka mata sekali');
+      }
+      continue;
+    }
+
+    if (tahap === 'kelip') {
+      if (masalah && !mataTutup) { say(masalah, 'Kemudian kelip mata'); continue; }
+      if (!mataTutup && kelipMin > 0.5) { mataTutup = true; cincin(0.75, 'tunggu'); }
+      else if (mataTutup && kelip < 0.25) {
+        bukaLepas++;
+        if (bukaLepas >= 3) {
+          cincin(0.9, 'tunggu'); say('Hebat! Sedang mengesahkan…', '');
+          const d2 = await capJari();
+          if (!running) return;
+          if (!d2) { mataTutup = false; bukaLepas = 0; say('Sekali lagi, kelip mata', 'Pandang terus ke kamera'); continue; }
+          if (dist(d1, d2) > 0.5) return gagal('Muka berubah semasa selfie. Pastikan hanya anda dalam kamera.');
+          cincin(1, 'ok'); getar([30, 60, 30]); say('Berjaya!', 'Mencari gambar anda…');
+          const me = new Float32Array(128); for (let i = 0; i < 128; i++) me[i] = (d1[i] + d2[i]) / 2;
+          await new Promise(r => setTimeout(r, 600));
+          tutupKamera();
+          return cari(kuantum(me));
+        }
+      }
+    }
+  }
+}
+
+function gagal(m) { running = false; say(m, dalamApp ? 'Selfie paling lancar dalam ' + (ios ? 'Safari' : 'Chrome') + ', bukan dalam WhatsApp.' : ''); cincin(0, ''); $('gagalBox').classList.remove('hide'); $('btnBukaBrowser').classList.toggle('hide', !dalamApp); getar(120); }
+function tutupKamera() {
+  running = false;
+  if (stream) stream.getTracks().forEach(t => t.stop());
+  stream = null; $('kamera').classList.add('hide');
+}
+$('btnMula').onclick = () => { if (!running) mulaSelfie(); };
+const bukaBrowser = async () => {
+  const u = location.href.split('#')[0];
+  try { await navigator.clipboard.writeText(u); toast('Link disalin. Buka ' + (ios ? 'Safari' : 'Chrome') + ' dan tampal.'); } catch (e) { toast(u); }
+  if (!ios) location.href = 'intent://' + u.replace(/^https?:\/\//, '') + '#Intent;scheme=https;package=com.android.chrome;end';
+};
+$('btnSalinLink').onclick = bukaBrowser;
+$('btnBukaBrowser').onclick = bukaBrowser;
+$('btnSelfieSemula').onclick = () => { location.hash = ''; setTimeout(() => $('btnMula').click(), 50); };
+$('btnBatal').onclick = tutupKamera;
+$('btnTutupKamera').onclick = tutupKamera;
+$('btnCubaLagi').onclick = () => { if (!running) { tutupKamera(); mulaSelfie(); } };
+// Pramuat pengesan muka sebaik app dibuka (supaya kamera terus laju)
+setTimeout(() => sediaLandmarker().catch(() => {}), 1500);
+
+/* ================= GAMBAR SAYA ================= */
+let saya = baca('smkrp_saya', null);          // { masa, hasil:[{id,d,box,nama,majlis}] }
+let hati = new Set(baca('smkrp_hati', []));
+let tapis = 'Semua';
+let paparan = [];                              // senarai yang sedang dipapar (untuk paparan penuh)
+const thumbCache = new Map();
+// Had ingatan: simpan maksimum 900 thumbnail dalam memori (selebihnya kekal dalam simpanan telefon)
+/* Gambar terus dari Google Drive (folder dikongsi "Anyone with the link").
+   Setiap gambar dimuat sendiri oleh telefon → muncul satu-satu, tanpa beban Apps Script. */
+const urlTerus = (id, lebar) => 'https://lh3.googleusercontent.com/d/' + encodeURIComponent(id) + '=w' + lebar;
+const folderAwam = new Map();          // folderId -> true (awam) | false (tidak awam) | Array (sedang diuji: senarai menunggu)
+const tidakAwam = { has: f => folderAwam.get(f) === false };
+// Pasang gambar terus. Folder belum diketahui: uji dengan gambar UJIAN berasingan (tidak terjejas
+// bila jubin keluar skrin), jubin lain menunggu keputusan.
+function pasangTerus(img, id, folderId, gagal) {
+  const st = folderAwam.get(folderId);
+  if (st === false) return gagal();
+  if (Array.isArray(st)) { st.push([img, id, gagal]); return; }
+  if (st === undefined) {
+    const tunggu = [[img, id, gagal]];
+    folderAwam.set(folderId, tunggu);
+    const uji = new Image();
+    uji.onload = () => {
+      folderAwam.set(folderId, true);
+      tunggu.forEach(([i, d, g]) => { if (!i.closest('#gGrid') || gDekat.has(d)) pasangTerus(i, d, folderId, g); });
+    };
+    uji.onerror = () => { folderAwam.set(folderId, false); tunggu.forEach(([, , g]) => g()); };
+    uji.src = urlTerus(id, 320);
+    return;
+  }
+  // Folder diketahui awam
+  img.onload = () => {
+    img.onload = img.onerror = null;
+    img.classList.add('siap'); if (img.parentElement) img.parentElement.classList.add('ada');
+    ingatThumb(id, urlTerus(id, 320));
+    if (img.closest('#galeriSemua')) kemasMuat();
+  };
+  img.onerror = () => { img.onload = img.onerror = null; img.removeAttribute('src'); gagal(); };
+  img.src = urlTerus(id, 320);
+}
+function ingatThumb(id, u) {
+  thumbCache.delete(id); thumbCache.set(id, u);
+  while (thumbCache.size > 900) thumbCache.delete(thumbCache.keys().next().value);
+}
+
+let mencari = false;
+async function cari(b64) {
+  mencari = true;
+  location.hash = '#saya';
+  $('sayaAda').classList.add('hide'); $('sayaKosong').classList.add('hide'); $('sayaMencari').classList.remove('hide');
+  $('btnSelfieSemula').classList.add('hide'); $('sayaInfo').textContent = '';
+  const ayat = ['Membandingkan muka anda dengan gambar majlis', 'Mengumpul gambar anda…', 'Hampir siap…'];
+  let ai = 0; $('mencariTeks').textContent = ayat[0];
+  const putarAyat = setInterval(() => { ai = Math.min(ayat.length - 1, ai + 1); $('mencariTeks').textContent = ayat[ai]; }, 2500);
+  const selesaiCari = () => { clearInterval(putarAyat); $('sayaMencari').classList.add('hide'); $('btnSelfieSemula').classList.remove('hide'); };
+  try {
+    const r = await api('cari', { desc: b64, denganThumb: true });
+    const hasil = Array.isArray(r) ? r : r.hasil;
+    if (!Array.isArray(r) && r.thumbs) Object.entries(r.thumbs).forEach(([id, u]) => { if (u) { ingatThumb(id, u); simpanThumbTelefon(id, u); } });
+    saya = { masa: Date.now(), hasil }; simpan('smkrp_saya', saya);
+    tapis = (majlisQR && hasil.some(x => x.majlis === majlisQR)) ? majlisQR : 'Semua';
+    mencari = false; selesaiCari(); renderSaya();
+    if (hasil.length) jemputPasang();
+  } catch (e) {
+    mencari = false; selesaiCari();
+    $('sayaKosong').classList.remove('hide');
+    $('kosongTajuk').textContent = 'Carian gagal'; $('kosongTeks').textContent = e.message;
+  }
+}
+function senaraiTapis() {
+  const thr = +$('thr').value;
+  let h = (saya ? saya.hasil : []).filter(x => x.d <= thr);
+  if (tapis === 'Kegemaran') h = h.filter(x => hati.has(x.id));
+  else if (tapis !== 'Semua') h = h.filter(x => x.majlis === tapis);
+  return h;
+}
+function renderSaya() {
+  if (mencari) return;
+  const semua = saya ? saya.hasil.filter(x => x.d <= +$('thr').value) : [];
+  if (!semua.length) {
+    $('sayaAda').classList.add('hide'); $('sayaKosong').classList.remove('hide');
+    $('kosongTajuk').textContent = saya ? 'Tiada gambar dijumpai' : 'Belum ada gambar';
+    $('kosongTeks').textContent = saya ? 'Cuba selfie semula di tempat terang, atau longgarkan padanan.' : 'Buat selfie dahulu dan semua gambar anda akan muncul di sini.';
+    if (saya) { $('sayaAda').classList.remove('hide'); $('galeriSemua').innerHTML = ''; $('chips').innerHTML = ''; }
+    return;
+  }
+  $('sayaKosong').classList.add('hide'); $('sayaAda').classList.remove('hide');
+  const majlis = {};
+  semua.forEach(x => majlis[x.majlis] = (majlis[x.majlis] || 0) + 1);
+  const tarikh = new Date(saya.masa).toLocaleDateString('ms-MY', { day: 'numeric', month: 'short' });
+  $('sayaInfo').textContent = `${semua.length} gambar · ${Object.keys(majlis).length} majlis · carian ${tarikh}`;
+  const pil = [['Semua', semua.length], ...Object.entries(majlis)];
+  if (hati.size) pil.push(['Kegemaran', semua.filter(x => hati.has(x.id)).length]);
+  $('chips').innerHTML = pil.map(([n, c]) => `<button class="${n === tapis ? 'on' : ''}" data-t="${esc(n)}">${esc(n)} · ${c}</button>`).join('');
+  paparan = senaraiTapis();
+  const kump = {};
+  paparan.forEach(x => (kump[x.majlis] = kump[x.majlis] || []).push(x));
+  let idx = 0;
+  $('galeriSemua').innerHTML = Object.keys(kump).map(m => `
+    <div class="lbl">${esc(m)} · ${kump[m].length}</div>
+    <div class="galeri">${kump[m].map((x, i) => `<button data-i="${idx++}" class="${i === 0 ? 'besar' : ''}" aria-label="Lihat ${esc(x.nama)}">
+      <img alt="" data-id="${esc(x.id)}">
+      ${i === 0 ? `<span class="pct">${Math.round((1 - x.d) * 100)}% padan</span>` : ''}
+      ${hati.has(x.id) ? '<svg class="hati" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>' : ''}
+    </button>`).join('')}</div>`).join('');
+  // urutan paparan penuh ikut susunan grid
+  paparan = Object.values(kump).flat();
+  pasangThumb();
+}
+// Simpanan thumbnail dalam telefon: buka semula app = gambar terus keluar
+const THUMB_SIMPAN = 'smkrp-thumb-v1';
+const kunciThumb = id => '/__thumb/' + encodeURIComponent(id);
+async function bacaThumbTelefon(ids) {
+  if (!ids.length || !('caches' in window)) return;
+  try {
+    const c = await caches.open(THUMB_SIMPAN);
+    await Promise.all(ids.map(async id => { const r = await c.match(kunciThumb(id)); if (r) ingatThumb(id, await r.text()); }));
+  } catch (e) {}
+}
+function simpanThumbTelefon(id, u) {
+  if (!u || !('caches' in window)) return;
+  caches.open(THUMB_SIMPAN).then(c => c.put(kunciThumb(id), new Response(u))).catch(() => {});
+}
+function tunjukThumb(id, u) {
+  if (!u) return;
+  document.querySelectorAll(`.galeri img[data-id="${CSS.escape(id)}"]`).forEach(im => {
+    if (im.closest('#gGrid') && !gDekat.has(id)) return;
+    im.src = u; im.classList.add('siap'); im.parentElement.classList.add('ada');
+  });
+}
+const kunciFolder = x => x.f || ('m:' + (x.majlis || ''));
+async function pasangThumb() {
+  const ids = paparan.map(x => x.id);
+  await bacaThumbTelefon(ids.filter(id => !thumbCache.has(id)));
+  ids.forEach(id => tunjukThumb(id, thumbCache.get(id)));
+  // Selebihnya terus dari Drive (satu-satu); yang gagal → Apps Script
+  const sandaran = []; let tSandaran = 0;
+  const keSandaran = id => { sandaran.push(id); clearTimeout(tSandaran); tSandaran = setTimeout(() => muatThumb(sandaran.splice(0)), 150); };
+  paparan.forEach(x => {
+    if (thumbCache.has(x.id)) return;
+    const im = document.querySelector(`#galeriSemua img[data-id="${CSS.escape(x.id)}"]`);
+    if (!im) return keSandaran(x.id);
+    pasangTerus(im, x.id, kunciFolder(x), () => keSandaran(x.id));
+  });
+  kemasMuat();
+}
+let thumbJalan = false, muatTutup = null;
+function kemasMuat() {
+  const ids = paparan.map(x => x.id);
+  const total = ids.length, siap = ids.filter(id => thumbCache.has(id)).length;
+  const box = $('muatBox');
+  if (!total) { box.classList.add('hide'); return; }
+  if (siap >= total) {
+    if (box.classList.contains('hide')) return;
+    $('muatTeks').textContent = 'Semua gambar sedia. Selamat mengimbau kenangan!';
+    $('muatKira').textContent = total + ' / ' + total; $('muatBar').style.width = '100%';
+    clearTimeout(muatTutup); muatTutup = setTimeout(() => box.classList.add('hide'), 1800);
+    return;
+  }
+  clearTimeout(muatTutup);
+  const pct = Math.round(100 * siap / total);
+  box.classList.remove('hide');
+  $('muatTeks').textContent = pct < 30 ? 'Mengumpul kenangan anda…' : pct < 70 ? 'Menyusun gambar mengikut majlis…' : 'Hampir siap, sedikit lagi…';
+  $('muatKira').textContent = siap + ' / ' + total;
+  $('muatBar').style.width = Math.max(4, pct) + '%';
+}
+async function muatThumb(ids) {
+  kemasMuat();
+  if (thumbJalan || !ids.length) return;
+  thumbJalan = true;
+  let ralat = false;
+  // Kumpulan pertama kecil (6) supaya gambar teratas cepat keluar, kemudian 3 permintaan serentak
+  const kumpulan = [ids.slice(0, 6)];
+  for (let i = 6; i < ids.length; i += 8) kumpulan.push(ids.slice(i, i + 8));
+  let seterus = 0;
+  const pekerja = async () => {
+    while (seterus < kumpulan.length && !ralat) {
+      const part = kumpulan[seterus++];
+      try {
+        const urls = await api('thumbs', { ids: part });
+        part.forEach((id, k) => {
+          ingatThumb(id, urls[k] || '');
+          simpanThumbTelefon(id, urls[k]);
+          tunjukThumb(id, urls[k]);
+        });
+        kemasMuat();
+      } catch (e) {
+        console.warn(e); ralat = true;
+        $('muatTeks').textContent = 'Sambungan terganggu. Tarik ke bawah atau buka semula untuk cuba lagi.';
+      }
+    }
+  };
+  await Promise.all([pekerja(), pekerja(), pekerja()]);
+  thumbJalan = false;
+  const baki = paparan.map(x => x.id).filter(id => !thumbCache.has(id));
+  if (baki.length && !ralat) muatThumb(baki);
+}
+$('chips').onclick = e => { const b = e.target.closest('button[data-t]'); if (b) { tapis = b.dataset.t; renderSaya(); } };
+const labelThr = () => { const v = +$('thr').value; $('thrLbl').textContent = v <= 0.44 ? 'Ketat' : v >= 0.56 ? 'Longgar' : 'Sederhana'; };
+$('thr').oninput = () => { labelThr(); renderSaya(); };
+labelThr();
+$('galeriSemua').onclick = e => { const b = e.target.closest('button[data-i]'); if (b) bukaLihat(+b.dataset.i); };
+function renderKadSaya() {
+  const n = saya ? saya.hasil.filter(x => x.d <= 0.5).length : 0;
+  $('kadSaya').classList.toggle('hide', !n);
+  $('kadSayaTeks').textContent = n + ' gambar disimpan dalam telefon ini';
+}
+$('btnLupa').onclick = async () => {
+  if (!(await sahkan('Padam "Gambar Saya"?', 'Senarai gambar yang dijumpai akan dipadam dari telefon ini. Gambar asal tidak terusik.'))) return;
+  saya = null; hati = new Set(); simpan('smkrp_saya', null); simpan('smkrp_hati', []); thumbCache.clear();
+  try { await caches.delete(THUMB_SIMPAN); } catch (e) {}
+  toast('Dipadam dari telefon ini.');
+};
+
+/* ---------- Simpan ke galeri ---------- */
+// Muat turun guna saiz biasa (~1600px, ringan & laju). Saiz asal hanya jika Code.gs lama.
+async function ambilBlob(id) {
+  let g = penuhCache.get(id);
+  if (!g) {
+    try { g = await api('sederhana', { id }); }
+    catch (e) { if (!tiadaTindakan(e)) throw e; g = await api('penuh', { id }); }
+  }
+  const b = await (await fetch(g.data)).blob();
+  return { nama: g.nama, blob: b };
+}
+function muatTurunFail(url, nama) { const a = document.createElement('a'); a.href = url; a.download = nama; document.body.appendChild(a); a.click(); a.remove(); }
+// Salinan baru tanpa tarikh asal (EXIF), supaya gambar muncul paling atas dalam "Recent" galeri
+async function salinanBaru(blob, nama) {
+  const asas = 'CONVENT_' + String(nama).replace(/\.[^.]+$/, '');
+  try {
+    const bmp = await createImageBitmap(blob, { imageOrientation: 'from-image' });
+    const k = Math.min(1, 2048 / Math.max(bmp.width, bmp.height));
+    const c = document.createElement('canvas');
+    c.width = Math.round(bmp.width * k); c.height = Math.round(bmp.height * k);
+    c.getContext('2d').drawImage(bmp, 0, 0, c.width, c.height);
+    if (bmp.close) bmp.close();
+    const out = await new Promise(r => c.toBlob(r, 'image/jpeg', 0.9));
+    if (out) return new File([out], asas + '.jpg', { type: 'image/jpeg', lastModified: Date.now() });
+  } catch (e) { console.warn(e); }
+  return new File([blob], asas + '.jpg', { type: blob.type || 'image/jpeg', lastModified: Date.now() });
+}
+// Langkah 2: pengguna tekan "Simpan ke galeri" — telefon hanya benarkan simpan sejurus selepas tekanan butang
+let sediaFail = [];
+function tunjukSedia(files) {
+  sediaFail = files;
+  const n = files.length;
+  $('sediaTajuk').textContent = n > 1 ? n + ' gambar sedia' : 'Gambar sedia';
+  $('sediaTeks').textContent = ios
+    ? 'Tekan butang di bawah, kemudian pilih "Save Image" untuk simpan ke Photos.'
+    : 'Tekan butang di bawah. Gambar akan masuk ke galeri telefon (folder Download).';
+  $('btnSimpanGaleri').textContent = n > 1 ? 'Simpan ' + n + ' gambar ke galeri' : 'Simpan ke galeri';
+  $('sedia').classList.add('on');
+}
+$('btnSediaBatal').onclick = () => { $('sedia').classList.remove('on'); sediaFail = []; };
+$('btnSimpanGaleri').onclick = () => {
+  const files = sediaFail; if (!files.length) return;
+  const kongsiBoleh = navigator.canShare && navigator.canShare({ files });
+  if (ios && kongsiBoleh) {
+    // dipanggil terus dalam tekanan butang (tiada "await" sebelum ini)
+    navigator.share({ files }).then(() => { $('sedia').classList.remove('on'); toast('Disimpan. Semak app Photos.'); })
+      .catch(e => { if (e.name !== 'AbortError') { $('sedia').classList.remove('on'); bantuanIos(files[0]); } });
+    return;
+  }
+  if (ios) { $('sedia').classList.remove('on'); bantuanIos(files[0]); return; }
+  files.forEach((f, i) => setTimeout(() => {
+    const u = URL.createObjectURL(f); muatTurunFail(u, f.name); setTimeout(() => URL.revokeObjectURL(u), 15000);
+  }, i * 600));
+  $('sedia').classList.remove('on');
+  toast(files.length > 1 ? 'Menyimpan ' + files.length + ' gambar… semak notifikasi muat turun.' : 'Menyimpan… semak notifikasi muat turun.');
+};
+// Sandaran iPhone: tekan lama gambar → "Save to Photos"
+function bantuanIos(f) {
+  const u = URL.createObjectURL(f);
+  $('lihat').classList.remove('hide'); $('lImg').classList.remove('kabur'); $('lImg').src = u; $('lKotak').classList.add('hide'); lStatus(null);
+  $('lImg').decode().then(() => { lDim = [$('lImg').naturalWidth, $('lImg').naturalHeight]; ukurLihat(); }).catch(() => {});
+  toast('Tekan lama pada gambar, kemudian pilih "Save to Photos".');
+}
+
+/* ================= PAPARAN PENUH ================= */
+let lIdx = 0, lSemasa = null, lZoom = false, lBlobUrl = '';
+const penuhCache = new Map();
+function bukaLihat(i) { lIdx = i; $('lihat').classList.remove('hide'); document.body.style.overflow = 'hidden'; tunjukLihat(); }
+function tutupLihat() { lStatus(null); $('lihat').classList.add('hide'); document.body.style.overflow = ''; if (location.hash === '#galeri') gKemasHati(); else renderSaya(); }
+// Saiz paparan tetap (ikut nisbah gambar) supaya thumbnail kabur dan gambar jelas sama besar — tiada "lompat"
+let lDim = null;
+function ukurLihat() {
+  if (!lDim) return;
+  const k = Math.min(innerWidth / lDim[0], (innerHeight - 230) / lDim[1]);
+  $('lImg').style.width = Math.round(lDim[0] * k) + 'px'; $('lImg').style.height = Math.round(lDim[1] * k) + 'px';
+}
+addEventListener('resize', ukurLihat);
+let lMuatT = 0;
+function lStatus(jenis, teks) {
+  const m = $('lMuat');
+  clearTimeout(lMuatT);
+  if (!jenis) { m.classList.add('hide'); return; }
+  m.classList.remove('hide');
+  m.classList.toggle('tengah', jenis === 'tengah' || jenis === 'ralat');
+  m.classList.toggle('ralat', jenis === 'ralat');
+  $('lMuatTeks').textContent = teks;
+  $('lCuba').classList.toggle('hide', jenis !== 'ralat');
+  if (jenis !== 'ralat') lMuatT = setTimeout(() => { $('lMuatTeks').textContent = 'Internet perlahan, masih memuatkan…'; }, 7000);
+}
+function kotakMuka(x) {
+  try {
+    const b = JSON.parse(x.box), s = $('lKotak').style;
+    s.left = b[0] * 100 + '%'; s.top = b[1] * 100 + '%'; s.width = b[2] * 100 + '%'; s.height = b[3] * 100 + '%';
+    $('lKotak').classList.remove('hide');
+  } catch (e) {}
+}
+async function tunjukLihat() {
+  const x = paparan[lIdx]; if (!x) return;
+  lSemasa = null;
+  lZoom = false; $('lImg').style.transform = '';
+  $('lMajlis').textContent = x.majlis; $('lKira').textContent = `${lIdx + 1} daripada ${paparan.length}`;
+  $('lHati').classList.toggle('on', hati.has(x.id)); $('lHati').querySelector('span').textContent = hati.has(x.id) ? 'Disimpan' : 'Kegemaran';
+  $('lPrev').classList.toggle('hide', lIdx === 0); $('lNext').classList.toggle('hide', lIdx === paparan.length - 1);
+  $('lKotak').classList.add('hide');
+  const img = $('lImg');
+  let g = penuhCache.get(x.id);
+  if (!g) {
+    // 1) Terus papar thumbnail (kabur sedikit) — pengguna nampak gambar serta-merta
+    const t = thumbCache.get(x.id);
+    if (t) {
+      img.classList.add('kabur'); img.src = t;
+      try { await img.decode(); lDim = [img.naturalWidth, img.naturalHeight]; ukurLihat(); } catch (e) {}
+      lStatus('pil', 'Memuatkan gambar jelas…');
+    } else {
+      img.removeAttribute('src'); img.classList.remove('kabur'); lDim = null; img.style.width = img.style.height = '';
+      lStatus('tengah', 'Memuatkan gambar…');
+    }
+    // 2a) Terus dari Google Drive (laju, tanpa Apps Script)
+    const kf = kunciFolder(x);
+    if (!tidakAwam.has(kf)) {
+      const pra = new Image(); pra.src = urlTerus(x.id, 1600);
+      let ok = false;
+      try { await pra.decode(); ok = pra.naturalWidth > 0; } catch (e) {}
+      if (paparan[lIdx] !== x) return;
+      if (ok) {
+        lDim = [pra.naturalWidth, pra.naturalHeight]; ukurLihat();
+        lSemasa = null; img.src = pra.src; img.classList.remove('kabur'); lStatus(null);
+        kotakMuka(x);
+        // Sediakan fail sebenar di belakang untuk Muat turun / Kongsi
+        api('sederhana', { id: x.id }).then(g => { penuhCache.set(x.id, g); if (penuhCache.size > 8) penuhCache.delete(penuhCache.keys().next().value); if (paparan[lIdx] === x) lSemasa = g; }).catch(() => {});
+        const seterus = paparan[lIdx + 1];
+        if (seterus && !tidakAwam.has(kunciFolder(seterus))) new Image().src = urlTerus(seterus.id, 1600);
+        return;
+      }
+    }
+    // 2b) Sandaran: melalui Apps Script
+    try {
+      try { g = await api('sederhana', { id: x.id }); }
+      catch (e) { if (!tiadaTindakan(e)) throw e; g = await api('penuh', { id: x.id }); }    // hanya jika Apps Script lama
+      penuhCache.set(x.id, g); if (penuhCache.size > 8) penuhCache.delete(penuhCache.keys().next().value);
+    } catch (e) {
+      if (paparan[lIdx] !== x) return;
+      lStatus('ralat', /internet|Sambungan/i.test(e.message) ? 'Tiada sambungan internet' : 'Gambar gagal dimuatkan');
+      return;
+    }
+  }
+  if (paparan[lIdx] !== x) return;
+  // 3) Sedia dalam memori dahulu, kemudian tukar dengan lembut (tiada kelipan)
+  const pra = new Image(); pra.src = g.data;
+  try { await pra.decode(); } catch (e) {}
+  if (paparan[lIdx] !== x) return;
+  lDim = [pra.naturalWidth || 4, pra.naturalHeight || 3]; ukurLihat();
+  lSemasa = g; img.src = g.data; img.classList.remove('kabur');
+  lStatus(null);
+  kotakMuka(x);
+  // Sediakan gambar seterusnya di belakang supaya leret terasa segera
+  const seterus = paparan[lIdx + 1];
+  if (seterus && !penuhCache.has(seterus.id)) api('sederhana', { id: seterus.id }).then(g => { penuhCache.set(seterus.id, g); if (penuhCache.size > 8) penuhCache.delete(penuhCache.keys().next().value); }).catch(() => {});
+}
+const gerak = d => { const n = lIdx + d; if (n >= 0 && n < paparan.length) { lIdx = n; tunjukLihat(); } };
+$('lPrev').onclick = () => gerak(-1);
+$('lCuba').onclick = () => tunjukLihat();
+$('lNext').onclick = () => gerak(1);
+$('lTutup').onclick = tutupLihat;
+let sx = 0, sy = 0;
+$('pentas').addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+$('pentas').addEventListener('touchend', e => {
+  if (lZoom) return;
+  const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+  if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy)) gerak(dx < 0 ? 1 : -1);
+  else if (dy > 90 && Math.abs(dy) > Math.abs(dx)) tutupLihat();
+});
+$('lMuatTurun').onclick = async () => {
+  const x = paparan[lIdx]; if (!x || $('lMuatTurun').disabled) return;
+  $('lMuatTurun').disabled = true; toast('Menyediakan gambar…');
+  try {
+    const g = await ambilBlob(x.id);
+    tunjukSedia([await salinanBaru(g.blob, g.nama)]);
+  } catch (e) { toast('Gagal: ' + e.message); }
+  $('lMuatTurun').disabled = false;
+};
+$('lKongsi').onclick = async () => {
+  const x = paparan[lIdx]; if (!x) return;
+  try {
+    if (!lSemasa) {
+      // Fail belum sedia: sediakan dahulu, kemudian minta tekan sekali lagi (telefon perlukan tekanan baru untuk Kongsi)
+      $('lKongsi').disabled = true; toast('Menyediakan gambar…');
+      try {
+        const g0 = await ambilBlob(x.id);
+        if (paparan[lIdx] === x) {
+          if (lBlobUrl) URL.revokeObjectURL(lBlobUrl);
+          lBlobUrl = URL.createObjectURL(g0.blob); lSemasa = { nama: g0.nama, data: lBlobUrl };
+          toast('Gambar sedia. Tekan Kongsi sekali lagi.');
+        }
+      } finally { $('lKongsi').disabled = false; }
+      return;
+    }
+    const b = await (await fetch(lSemasa.data)).blob();
+    const f = new File([b], lSemasa.nama, { type: b.type });
+    if (navigator.canShare && navigator.canShare({ files: [f] })) await navigator.share({ files: [f], title: 'CONVENT Photo' });
+    else { muatTurunFail(lSemasa.data, lSemasa.nama); toast('Gambar dimuat turun. Kongsi dari galeri telefon.'); }
+  } catch (e) { if (e.name !== 'AbortError') toast('Tidak dapat kongsi.'); }
+};
+$('lHati').onclick = () => {
+  const x = paparan[lIdx]; if (!x) return;
+  hati.has(x.id) ? hati.delete(x.id) : hati.add(x.id);
+  simpan('smkrp_hati', [...hati]); tunjukLihatHati(x);
+};
+function tunjukLihatHati(x) { $('lHati').classList.toggle('on', hati.has(x.id)); $('lHati').querySelector('span').textContent = hati.has(x.id) ? 'Disimpan' : 'Kegemaran'; }
+addEventListener('keydown', e => {
+  if ($('lihat').classList.contains('hide')) return;
+  if (e.key === 'ArrowLeft') gerak(-1); else if (e.key === 'ArrowRight') gerak(1); else if (e.key === 'Escape') tutupLihat();
+});
+
+/* ================= GALERI (semua gambar) ================= */
+// Senarai diambil dari server 100 sekali (simpan dalam "stok"), dipapar 30 sekali bila skrol.
+const gAda = new Set();
+let gMajlis = null, gPilih = 'Semua', gItem = [], gStok = [], gDiambil = 0, gJumlah = 0, gAmbilJanji = null, gSiri = 0;
+const IKON_HATI = '<svg class="hati" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 20s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.5-7 10-7 10z"/></svg>';
+function gStatus(tajuk, teks) {
+  $('gKosong').classList.toggle('hide', !tajuk);
+  $('gKosongTajuk').textContent = tajuk || ''; $('gKosongTeks').textContent = teks || '';
+}
+async function bukaGaleriAwam() {
+  if (gMajlis) { gIsi(); return; }    // sudah dimuat: kekalkan kedudukan
+  await gTukar('Semua');
+}
+function gLukisChips() {
+  if (!gMajlis) return;
+  const jum = gMajlis.reduce((a, m) => a + m.bil, 0);
+  const pil = [['Semua', 'Semua', jum], ...gMajlis.map(m => [m.id, m.nama, m.bil])];
+  $('gChips').innerHTML = pil.map(([id, n, c]) => `<button class="${id === gPilih ? 'on' : ''}" data-g="${esc(id)}">${esc(n)} · ${c}</button>`).join('');
+}
+async function gTukar(id) {
+  gPilih = id; gItem = []; gStok = []; gDiambil = 0; gJumlah = 0; gAmbilJanji = null; gSiri++;
+  if (gIO) gIO.disconnect();
+  gDekat.clear(); gQ.length = 0; gDalamQ.clear(); gAda.clear();
+  $('gGrid').innerHTML = ''; $('gTamat').classList.add('hide'); $('gMuatBawah').classList.add('hide');
+  gLukisChips();
+  gStatus('Memuatkan gambar…', '');
+  await gAmbil();
+  gIsi();
+}
+const gHabisServer = () => gJumlah && gDiambil >= gJumlah;
+// Ambil 100 gambar seterusnya dari server (sekali jalan sahaja pada satu masa)
+function gAmbil() {
+  if (gAmbilJanji || (gDiambil && gHabisServer())) return gAmbilJanji || Promise.resolve();
+  const siri = gSiri;
+  gAmbilJanji = (async () => {
+    for (let cuba = 0; cuba < 3; cuba++) {
+      try {
+        const r = await api('galeri', { folderId: gPilih === 'Semua' ? '' : gPilih, mula: gDiambil, had: 100 });
+        if (siri !== gSiri) return;
+        if (r.majlis) { const pertama = !gMajlis; gMajlis = r.majlis; if (pertama) gLukisChips(); }
+        gJumlah = r.jumlah;
+        const nama = {}; (gMajlis || []).forEach(m => nama[m.id] = m.nama);
+        r.gambar.forEach(g => { if (!gAda.has(g.id)) { gAda.add(g.id); gStok.push({ id: g.id, nama: g.nama, majlis: nama[g.folderId] || '', f: g.folderId || '' }); } });
+        gDiambil += r.gambar.length;
+        if (!r.gambar.length) gJumlah = gDiambil;
+        $('gInfo').textContent = gJumlah.toLocaleString() + ' gambar' + (gPilih === 'Semua' ? ` · ${(gMajlis || []).length} majlis` : '');
+        gStatus(gJumlah ? '' : 'Belum ada gambar', gJumlah ? '' : 'Gambar akan muncul di sini selepas admin menambahnya.');
+        return;
+      } catch (e) {
+        if (siri !== gSiri) return;
+        if (cuba === 2) {
+          if (!gItem.length) gStatus('Galeri gagal dimuatkan', /Tindakan|action|tidak dikenali/i.test(e.message) ? 'Apps Script perlu dikemas kini (tambah tindakan "galeri").' : e.message);
+          else toast('Sambungan terganggu. Skrol semula untuk cuba lagi.');
+        } else await new Promise(r => setTimeout(r, 1500));
+      }
+    }
+  })().finally(() => { if (siri === gSiri) gAmbilJanji = null; });
+  return gAmbilJanji;
+}
+const gHampirBawah = () => $('gHujung').getBoundingClientRect().top < innerHeight + 1200;
+// Papar 30 gambar lagi dari stok; ambil dari server lebih awal supaya tak perlu tunggu
+async function gIsi() {
+  if (location.hash !== '#galeri') return;
+  const siri = gSiri;
+  if (gStok.length) {
+    const baru = gStok.splice(0, 30), mula = gItem.length;
+    gItem.push(...baru);
+    $('gGrid').insertAdjacentHTML('beforeend', baru.map((x, k) => `<button data-gi="${mula + k}" aria-label="Lihat ${esc(x.nama)}"><img alt="" decoding="async" data-id="${esc(x.id)}" data-f="${esc(x.f || '')}">${hati.has(x.id) ? IKON_HATI : ''}</button>`).join(''));
+    gPerhati([...$('gGrid').querySelectorAll('img')].slice(mula));
+  }
+  if (gStok.length < 40 && !gHabisServer()) gAmbil().then(() => { if (siri === gSiri && gHampirBawah()) gIsi(); });
+  const tunggu = !gStok.length && !gHabisServer();
+  $('gMuatBawah').classList.toggle('hide', !tunggu || !gItem.length);
+  $('gTamat').classList.toggle('hide', !(gItem.length && !gStok.length && gHabisServer()));
+  // Skrin besar / skrol laju: terus isi sampai lepas bawah skrin
+  if (gStok.length && gHampirBawah()) requestAnimationFrame(() => { if (siri === gSiri) gIsi(); });
+}
+/* Thumbnail galeri: hanya untuk gambar dekat skrin, maks 3 permintaan serentak,
+   gambar jauh dilepaskan dari memori supaya telefon tidak berat walaupun 10,000 gambar */
+const gDekat = new Set(), gQ = [], gDalamQ = new Set();
+let gPekerja = 0;
+function gMinta(id) {
+  if (gDalamQ.has(id)) return;
+  gDalamQ.add(id); gQ.unshift(id);             // yang terbaru dilihat didahulukan
+  gPam();
+}
+function gPam() {
+  while (gPekerja < 3 && gQ.length) { gPekerja++; gKerja().finally(() => { gPekerja--; gPam(); }); }
+}
+async function gKerja() {
+  const part = [];
+  while (gQ.length && part.length < 20) {
+    const id = gQ.shift(); gDalamQ.delete(id);
+    if (gDekat.has(id) && !thumbCache.get(id)) part.push(id);
+  }
+  let baki = part;
+  for (let cuba = 0; cuba < 3 && baki.length; cuba++) {
+    if (cuba) await new Promise(r => setTimeout(r, 1500 * cuba));
+    baki = baki.filter(id => gDekat.has(id));
+    if (!baki.length) return;
+    try {
+      const urls = await api('thumbs', { ids: baki, saiz: 320 });
+      baki.forEach((id, k) => { if (urls[k]) { ingatThumb(id, urls[k]); simpanThumbTelefon(id, urls[k]); tunjukThumb(id, urls[k]); } });
+      baki = baki.filter((id, k) => !urls[k]);
+    } catch (e) { console.warn(e); }
+  }
+}
+const gIO = 'IntersectionObserver' in window ? new IntersectionObserver(en => {
+  en.forEach(async e => {
+    const im = e.target, id = im.dataset.id;
+    if (e.isIntersecting) {
+      gDekat.add(id);
+      if (im.getAttribute('src')) return;
+      const f = im.dataset.f;
+      if (f && !tidakAwam.has(f) && !thumbCache.get(id)) { pasangTerus(im, id, f, () => { if (gDekat.has(id)) gMinta(id); }); return; }
+      let u = thumbCache.get(id);
+      if (!u) { await bacaThumbTelefon([id]); u = thumbCache.get(id); }
+      if (!gDekat.has(id)) return;
+      if (u) tunjukThumb(id, u); else gMinta(id);
+    } else {
+      gDekat.delete(id);
+      im.onload = im.onerror = null;
+      if (im.getAttribute('src')) { im.removeAttribute('src'); im.classList.remove('siap'); im.parentElement.classList.remove('ada'); }
+    }
+  });
+}, { rootMargin: '900px 0px' }) : null;
+function gPerhati(imgs) {
+  imgs.forEach(im => {
+    if (gIO) gIO.observe(im);
+    else { gDekat.add(im.dataset.id); const u = thumbCache.get(im.dataset.id); u ? tunjukThumb(im.dataset.id, u) : gMinta(im.dataset.id); }
+  });
+}
+function gKemasHati() {
+  document.querySelectorAll('#gGrid button[data-gi]').forEach(b => {
+    const x = gItem[+b.dataset.gi]; if (!x) return;
+    const ada = b.querySelector('.hati');
+    if (hati.has(x.id) && !ada) b.insertAdjacentHTML('beforeend', IKON_HATI);
+    else if (!hati.has(x.id) && ada) ada.remove();
+  });
+}
+$('gChips').onclick = e => { const b = e.target.closest('button[data-g]'); if (b && b.dataset.g !== gPilih) gTukar(b.dataset.g); };
+$('gGrid').onclick = e => { const b = e.target.closest('button[data-gi]'); if (b) { paparan = gItem; bukaLihat(+b.dataset.gi); } };
+if ('IntersectionObserver' in window) new IntersectionObserver(en => { if (en[0].isIntersecting && gItem.length) gIsi(); }, { rootMargin: '1200px' }).observe($('gHujung'));
+let gSkrolT = 0;
+addEventListener('scroll', () => { if (location.hash !== '#galeri' || gSkrolT) return; gSkrolT = setTimeout(() => { gSkrolT = 0; if (gItem.length && gHampirBawah()) gIsi(); }, 200); }, { passive: true });
+
+/* ================= ADMIN ================= */
+const simpanKekal = (k, v) => { try { v === null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+const bacaKekal = k => { try { return localStorage.getItem(k) || sessionStorage.getItem(k) || ''; } catch (e) { return ''; } };
+let token = bacaKekal('smkrp_tok');
+let folders = [], henti = false, sedangImbas = false;
+
+/* ---------- Jemputan pasang (selepas carian pertama berjaya) ---------- */
+function jemputPasang() {
+  if (standalone || dalamBingkai) return;
+  let lepas = 0; try { lepas = Number(localStorage.getItem('smkrp_jemput_nanti')) || 0; } catch (e) {}
+  if (Date.now() - lepas < 7 * 864e5) return;
+  if (sessionStorage.getItem('smkrp_jemput_sesi')) return;
+  try { sessionStorage.setItem('smkrp_jemput_sesi', '1'); } catch (e) {}
+  setTimeout(() => {
+    if (!$('lihat').classList.contains('hide') || !$('kamera').classList.contains('hide')) return;
+    $('jemputPasang').classList.remove('hide');
+  }, 2500);
+}
+function tutupJemput() { $('jemputPasang').classList.add('hide'); }
+$('jpNanti').onclick = () => { try { localStorage.setItem('smkrp_jemput_nanti', String(Date.now())); } catch (e) {} tutupJemput(); };
+$('jpCara').onclick = () => { tutupJemput(); bukaPanduan(); };
+addEventListener('appinstalled', tutupJemput);
+
+/* ---------- Halaman statik: sekat zoom (cubit & ketik dua kali) ---------- */
+['gesturestart', 'gesturechange', 'gestureend'].forEach(ev => document.addEventListener(ev, e => e.preventDefault(), { passive: false }));
+document.addEventListener('touchmove', e => { if (e.touches.length > 1) e.preventDefault(); }, { passive: false });
+
+/* ---------- Tema cerah / gelap ---------- */
+const IKON_TEMA = {
+  cerah: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
+  gelap: '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>'
+};
+const gelapSistem = matchMedia('(prefers-color-scheme: dark)');
+function pakaiTema() {
+  let t = 'auto'; try { t = localStorage.getItem('smkrp_tema') || 'auto'; } catch (e) {}
+  const gelap = t === 'gelap' || (t === 'auto' && gelapSistem.matches);
+  document.documentElement.dataset.tema = gelap ? 'gelap' : 'cerah';
+  const meta = document.querySelector('meta[name=theme-color]'); if (meta) meta.content = gelap ? '#141c30' : '#ffffff';
+  $('btnTema').innerHTML = gelap ? IKON_TEMA.cerah : IKON_TEMA.gelap;
+  $('btnTema').setAttribute('aria-label', gelap ? 'Tukar ke mod cerah' : 'Tukar ke mod gelap');
+  document.querySelectorAll('[data-tema]').forEach(b => { if (b.tagName === 'BUTTON') { b.classList.toggle('on', b.dataset.tema === t); b.setAttribute('aria-checked', b.dataset.tema === t); } });
+}
+function tetapTema(t) { try { localStorage.setItem('smkrp_tema', t); } catch (e) {} pakaiTema(); }
+$('btnTema').onclick = () => { tetapTema(document.documentElement.dataset.tema === 'gelap' ? 'cerah' : 'gelap'); toast(document.documentElement.dataset.tema === 'gelap' ? 'Mod gelap' : 'Mod cerah'); };
+document.querySelectorAll('button[data-tema]').forEach(b => b.onclick = () => tetapTema(b.dataset.tema));
+gelapSistem.addEventListener('change', pakaiTema);
+pakaiTema();
+
+/* ---------- Logo = ke halaman utama ---------- */
+$('jenama').onclick = e => {
+  e.preventDefault();
+  if (location.hash) location.hash = ''; else scrollTo({ top: 0, behavior: 'smooth' });
+};
+
+/* ---------- Tab tambah gambar ---------- */
+function tabTambah(t) {
+  $('tabLaptop').classList.toggle('on', t === 'laptop'); $('tabLink').classList.toggle('on', t === 'link');
+  $('tabLaptop').setAttribute('aria-selected', t === 'laptop'); $('tabLink').setAttribute('aria-selected', t === 'link');
+  $('panelLaptop').classList.toggle('hide', t !== 'laptop'); $('panelLink').classList.toggle('hide', t !== 'link');
+}
+$('tabLaptop').onclick = () => tabTambah('laptop');
+$('tabLink').onclick = () => tabTambah('link');
+/* ---------- Tindak balas butang ---------- */
+function sibuk(b, teks) {
+  const asal = b.innerHTML;
+  b.disabled = true; b.classList.add('sibuk'); b.textContent = teks;
+  return () => { b.disabled = false; b.classList.remove('sibuk'); b.innerHTML = asal; };
+}
+$('btnLogin').onclick = async () => {
+  $('errLogin').textContent = '';
+  const pulih = sibuk($('btnLogin'), 'Log masuk…');
+  try {
+    const r = await api('login', { pw: $('admPw').value });
+    token = r.token; simpanKekal('smkrp_tok', token);
+    simpanKekal('smkrp_akaun', r.akaun);
+    await admMuat(); toast('Berjaya log masuk.');
+  } catch (e) { $('errLogin').textContent = e.message; }
+  pulih();
+};
+$('admCubaLagi').onclick = () => { $('admMuatanTeks').textContent = 'Memuatkan halaman admin…'; $('admCubaLagi').classList.add('hide'); admMuat(); };
+$('admPw').onkeydown = e => { if (e.key === 'Enter') $('btnLogin').click(); };
+$('btnKeluar').onclick = () => { token = ''; simpanKekal('smkrp_tok', null); try { sessionStorage.removeItem('smkrp_tok'); } catch (e) {} $('admPanel').classList.add('hide'); $('admMuatan').classList.add('hide'); $('admLogin').classList.remove('hide'); };
+
+async function admMuat() {
+  try { folders = await api('folders', { token }); }
+  catch (e) {
+    if (/Sesi admin tamat|Tiada akses/.test(e.message)) {
+      $('btnKeluar').click(); $('admMuatan').classList.add('hide'); $('errLogin').textContent = e.message;
+    } else if ($('admPanel').classList.contains('hide')) {
+      $('admMuatanTeks').textContent = 'Tidak dapat dimuatkan: ' + e.message; $('admCubaLagi').classList.remove('hide');
+    } else toast('Gagal memuat semula: ' + e.message);
+    return;
+  }
+  $('admMuatan').classList.add('hide'); $('admLogin').classList.add('hide'); $('admPanel').classList.remove('hide');
+  const ak = bacaKekal('smkrp_akaun');
+  $('akaunNota').textContent = ak ? 'Folder mesti dikongsi (Viewer) dengan ' + ak + ', atau "Anyone with the link".' : '';
+  const g = folders.reduce((a, f) => a + f.gambar, 0), m = folders.reduce((a, f) => a + f.muka, 0);
+  $('admStats').innerHTML = [[folders.length, 'Majlis'], [g.toLocaleString(), 'Gambar'], [m.toLocaleString(), 'Muka']]
+    .map(s => `<div><b>${s[0]}</b><span class="mut">${s[1]}</span></div>`).join('');
+  isiPilihanMajlis();
+  muatRuang(false);
+  api('binaIndeks', { token, jikaPerlu: true }).catch(() => {});
+  if (folders.length && folders[0].masa !== undefined) folders.sort((x, y) => y.masa - x.masa);
+  $('admBilFolder').textContent = folders.length ? folders.length + ' majlis' : '';
+  const skrolLama = $('admRows').scrollTop;
+  $('admRows').innerHTML = folders.length ? folders.map(f => `<div class="folder">
+      <div class="row" style="justify-content:space-between"><b>${esc(f.nama)}</b><span class="chip ${f.status === 'aktif' ? 'aktif' : 'sembunyi'}">${f.status === 'aktif' ? 'Boleh dicari' : 'Disembunyikan'}</span></div>
+      <div class="mut">${f.gambar} gambar · ${f.muka} muka</div>
+      <label class="tarikh">Tarikh majlis <input type="date" data-tarikh="1" data-id="${esc(f.id)}" value="${esc(f.tarikh || '')}"></label>
+      <div class="row" style="margin-top:8px">
+        <button class="btn kecil" data-act="galeri" data-id="${esc(f.id)}">Lihat gambar</button>
+        <button class="btn alt kecil" data-act="qr" data-id="${esc(f.id)}">Kod QR</button>
+      </div>
+      <div class="row" style="margin-top:6px;justify-content:space-between">
+        <div class="row" style="gap:6px">
+          <button class="btn alt kecil" data-act="imbas" data-id="${esc(f.id)}" title="Imbas gambar baru dalam folder Drive">Imbas semula</button>
+          <button class="btn alt kecil" data-act="${f.status === 'aktif' ? 'sembunyi' : 'aktif'}" data-id="${esc(f.id)}">${f.status === 'aktif' ? 'Sembunyi' : 'Tunjuk'}</button>
+        </div>
+        <button class="btn merah kecil" data-act="buang" data-id="${esc(f.id)}">Buang</button>
+      </div></div>`).join('') : '<p class="mut">Belum ada folder. Tambah link folder di atas.</p>';
+  $('admRows').scrollTop = skrolLama;
+}
+$('admRows').addEventListener('change', async e => {
+  const inp = e.target.closest('input[data-tarikh]'); if (!inp) return;
+  inp.disabled = true;
+  try {
+    await api('setTarikh', { token, folderId: inp.dataset.id, tarikh: inp.value });
+    toast(inp.value ? 'Tarikh majlis disimpan.' : 'Tarikh majlis dipadam.');
+    $('admRows').scrollTop = 0;
+    await admMuat();
+  } catch (err) { toast(tiadaTindakan(err) ? 'Kemas kini Code.gs dahulu.' : 'Gagal: ' + err.message); inp.disabled = false; }
+});
+$('admRows').onclick = async e => {
+  const b = e.target.closest('button[data-act]'); if (!b) return;
+  const f = folders.find(x => x.id === b.dataset.id); if (!f) return;
+  const act = b.dataset.act;
+  if (act === 'imbas') { if (sedangImbas) return toast('Tunggu proses semasa selesai dahulu.'); toast('Menyemak gambar baru dalam "' + f.nama + '"…'); return imbas(f); }
+  if (act === 'galeri') return bukaGaleri(f);
+  if (act === 'qr') { const pulihQ = sibuk(b, 'Menjana…'); await bukaQR(f); return pulihQ(); }
+  if (act === 'buang') {
+    if (!(await sahkan('Buang "' + f.nama + '"?', 'Data imbasan majlis ini akan dipadam dan gambarnya tidak boleh dicari lagi. Gambar asal dalam Google Drive tidak terusik.'))) return toast('Dibatalkan.');
+    const pulih = sibuk(b, 'Membuang…');
+    try {
+      await api('buang', { token, folderId: f.id });
+      toast('"' + f.nama + '" dibuang. Mengemas kini indeks…');
+      await binaIndeks();
+      toast('"' + f.nama + '" telah dibuang.');
+    } catch (err) { pulih(); toast('Gagal membuang: ' + err.message); return; }
+  } else {
+    const pulih = sibuk(b, 'Menyimpan…');
+    try {
+      await api('setStatus', { token, folderId: f.id, status: act });
+      toast(act === 'aktif' ? '"' + f.nama + '" kini boleh dicari.' : '"' + f.nama + '" disembunyikan.');
+    } catch (err) { pulih(); toast('Gagal: ' + err.message); return; }
+  }
+  admMuat();
+};
+$('btnTambah').onclick = async () => {
+  $('errTambah').textContent = '';
+  if (!$('inLink').value.trim()) { $('errTambah').textContent = 'Tampal link folder Google Drive dahulu.'; $('inLink').focus(); return; }
+  const pulih = sibuk($('btnTambah'), 'Menambah folder…');
+  try {
+    const r = await api('tambahFolder', { token, link: $('inLink').value.trim(), nama: $('inNama').value.trim() });
+    $('inLink').value = ''; $('inNama').value = '';
+    toast(r.baru ? '"' + r.nama + '" ditambah. Mula mengimbas…' : '"' + r.nama + '" sudah ada. Menyemak gambar baru…');
+    await admMuat();
+    const f = folders.find(x => x.id === r.id); if (f) imbas(f);
+  } catch (e) { $('errTambah').textContent = e.message; }
+  pulih();
+};
+function sahkan(tajuk, teks) {
+  return new Promise(ok => {
+    $('sahTajuk').textContent = tajuk; $('sahTeks').textContent = teks; $('sah').classList.add('on');
+    $('sahYa').onclick = () => { $('sah').classList.remove('on'); ok(true); };
+    $('sahTidak').onclick = () => { $('sah').classList.remove('on'); ok(false); };
+  });
+}
+function muatImej(src) { return new Promise((ok, no) => { const im = new Image(); im.onload = () => ok(im); im.onerror = no; im.src = src; }); }
+function kecilkan(im, max) {
+  const k = Math.min(1, max / Math.max(im.width, im.height));
+  const c = document.createElement('canvas');
+  c.width = Math.round(im.width * k); c.height = Math.round(im.height * k);
+  c.getContext('2d').drawImage(im, 0, 0, c.width, c.height);
+  return c;
+}
+/* ---------- Enjin imbas & upload (3 serentak, simpan berkelompok) ---------- */
+const SERENTAK = 3;
+let ringanTiada = false, kelompokTiada = false;
+async function kesanMuka(c) {
+  await pastiSsd();
+  const dets = await faceapi.detectAllFaces(c, ssdOpt(0.4)).withFaceLandmarks().withFaceDescriptors();
+  return dets.map(d => {
+    const b = d.detection.box;
+    return { box: [b.x / c.width, b.y / c.height, b.width / c.width, b.height / c.height].map(v => +v.toFixed(4)), b64: kuantum(d.descriptor) };
+  });
+}
+const tiadaTindakan = e => /Tindakan tidak dikenali/.test(String(e && e.message));
+async function ambilUntukImbas(id) {
+  if (!ringanTiada) {
+    try { return await api('ambilRingan', { token, id }); }
+    catch (e) { if (!tiadaTindakan(e)) throw e; ringanTiada = true; }
+  }
+  return api('ambil', { token, id });
+}
+async function simpanKelompok(folderId, items) {
+  if (!items.length) return;
+  if (!kelompokTiada) {
+    try { await api('simpanBanyak', { token, folderId, items }); return; }
+    catch (e) { if (!tiadaTindakan(e)) throw e; kelompokTiada = true; }
+  }
+  for (const it of items) await api('simpan', { token, folderId, id: it.id, nama: it.nama, w: it.w, h: it.h, faces: it.faces });
+}
+// Papar gambar yang baru siap, satu per satu (12 terkini)
+function tambahStrip(url, muka) {
+  const d = document.createElement('div');
+  d.innerHTML = `<img alt=""><span class="${muka ? '' : 'kosong'}">${muka}</span>`;
+  d.querySelector('img').src = url;
+  const st = $('imbasStrip'); st.prepend(d);
+  while (st.children.length > 12) st.lastChild.remove();
+}
+const kecilUrl = c => kecilkan(c, 160).toDataURL('image/jpeg', 0.7);
+// Thumbnail galeri dibuat terus oleh admin (guru tidak perlu tunggu Drive)
+const thumbUrl = c => kecilkan(c, 320).toDataURL('image/jpeg', 0.72);
+
+// Antara muka kemajuan bersama untuk imbas & upload
+function mulaProses(tajuk, jumlah) {
+  sedangImbas = true; henti = false;
+  $('btnHenti').disabled = false; $('btnHenti').textContent = 'Henti';
+  $('imbasCard').classList.remove('hide'); $('imbasTajuk').textContent = tajuk;
+  $('imbasBar').style.width = '0%'; $('imbasStrip').innerHTML = '';
+  setTimeout(() => $('imbasCard').scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+  const st = { siap: 0, muka: 0, gagal: 0, t0: Date.now(), jumlah, kunci: null };
+  try { navigator.wakeLock.request('screen').then(k => st.kunci = k).catch(() => {}); } catch (e) {}
+  st.kemas = () => {
+    const baki = st.siap ? Math.round((Date.now() - st.t0) / st.siap * (jumlah - st.siap) / 1000) : 0;
+    const purata = st.siap ? ((Date.now() - st.t0) / st.siap / 1000).toFixed(1) : '…';
+    $('imbasBar').style.width = (100 * st.siap / jumlah) + '%';
+    $('imbasTeks').textContent = `${st.siap} / ${jumlah} gambar · ${st.muka} muka${st.gagal ? ' · ' + st.gagal + ' gagal' : ''} · ${purata} saat/gambar${st.siap ? ' · baki ± ' + (baki >= 60 ? Math.round(baki / 60) + ' min' : baki + ' saat') : ''}`;
+  };
+  st.kemas();
+  return st;
+}
+async function tamatProses(st) {
+  const asal = $('imbasTeks').textContent;
+  $('imbasTeks').textContent = asal + ' · Mengemas kini indeks carian…';
+  await binaIndeks();
+  $('imbasTeks').textContent = asal + (henti ? ' · Dihentikan. Gambar yang siap sudah boleh dicari.' : ' · Siap! Gambar sudah boleh dicari.');
+  if (henti) $('imbasTajuk').textContent = 'Dihentikan';
+  $('btnHenti').disabled = true; $('btnHenti').textContent = 'Selesai';
+  try { st.kunci && st.kunci.release(); } catch (e) {}
+  sedangImbas = false;
+  admMuat();
+}
+
+// Imbas folder Drive: muat turun 2 gambar ke hadapan, kesan muka 1 per 1, simpan berkelompok
+async function imbas(f) {
+  if (sedangImbas) return;
+  if (!modelSedia) { $('errTambah').textContent = 'Model muka masih dimuatkan. Cuba sebentar lagi.'; return; }
+  $('imbasCard').classList.remove('hide'); $('imbasTajuk').textContent = 'Sedang diimbas: ' + f.nama;
+  $('imbasBar').style.width = '0%'; $('imbasStrip').innerHTML = ''; $('imbasTeks').textContent = 'Menyenaraikan gambar dalam folder…';
+  let senarai;
+  try { senarai = await api('belum', { token, folderId: f.id }); }
+  catch (e) { $('imbasTeks').textContent = 'Ralat: ' + e.message; return; }
+  if (!senarai.length) { $('imbasTeks').textContent = 'Tiada gambar baru untuk diimbas.'; return; }
+  const st = mulaProses('Sedang diimbas: ' + f.nama, senarai.length);
+  const ambil = g => ambilUntukImbas(g.id).then(muatImej);
+  const depan = [];                                   // gambar yang sedang dimuat turun lebih awal
+  for (let k = 0; k < Math.min(2, senarai.length); k++) depan.push(ambil(senarai[k]).catch(e => e));
+  let kotak = [], simpanan = Promise.resolve();
+  const hantar = () => { const items = kotak; kotak = []; simpanan = simpanan.then(() => simpanKelompok(f.id, items)).catch(e => { st.gagal += items.length; console.warn(e); }); };
+  for (let k = 0; k < senarai.length && !henti; k++) {
+    const g = senarai[k];
+    if (k + 2 < senarai.length) depan.push(ambil(senarai[k + 2]).catch(e => e));
+    try {
+      const im = await depan.shift();
+      if (im instanceof Error) throw im;
+      const c = kecilkan(im, 1600);
+      const faces = await kesanMuka(c);
+      kotak.push({ id: g.id, nama: g.nama, w: im.width, h: im.height, faces, thumb: thumbUrl(c) });
+      st.muka += faces.length; tambahStrip(kecilUrl(c), faces.length);
+      if (kotak.length >= 10) hantar();
+    } catch (e) { st.gagal++; console.warn(g.nama, e); }
+    st.siap++; st.kemas();
+    await new Promise(r => setTimeout(r, 0));
+  }
+  hantar(); await simpanan;
+  await tamatProses(st);
+}
+
+/* ---------- Upload dari laptop ---------- */
+const UP_SIAP = 'smkrp_upload_siap';
+function isiPilihanMajlis() {
+  const sel = $('upMajlis'), dulu = sel.value;
+  sel.innerHTML = folders.map(f => `<option value="${esc(f.id)}">${esc(f.nama)}</option>`).join('') + '<option value="__baru">+ Majlis baru…</option>';
+  if (dulu && [...sel.options].some(o => o.value === dulu)) sel.value = dulu;
+  if (!folders.length) sel.value = '__baru';
+  $('upBaruWrap').classList.toggle('hide', sel.value !== '__baru');
+}
+$('upMajlis').onchange = () => $('upBaruWrap').classList.toggle('hide', $('upMajlis').value !== '__baru');
+const keBase64 = blob => new Promise((ok, no) => { const r = new FileReader(); r.onload = () => ok(String(r.result).split(',')[1]); r.onerror = no; r.readAsDataURL(blob); });
+async function uploadFail(files) {
+  $('errUpload').textContent = '';
+  files = [...files].filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|heic|heif)$/i.test(f.name));
+  if (!files.length) { $('errUpload').textContent = 'Tiada fail gambar dipilih.'; return; }
+  if (sedangImbas) { $('errUpload').textContent = 'Tunggu proses semasa selesai dahulu.'; return; }
+  if (!modelSedia) { $('errUpload').textContent = 'Model muka masih dimuatkan. Cuba sebentar lagi.'; return; }
+  let folderId = $('upMajlis').value, nama = '';
+  try {
+    if (folderId === '__baru' || !folderId) {
+      nama = $('upBaru').value.trim();
+      if (!nama) { $('errUpload').textContent = 'Taip nama majlis baru dahulu.'; return; }
+      const r = await api('buatMajlis', { token, nama });
+      folderId = r.id; nama = r.nama; $('upBaru').value = '';
+      await admMuat(); $('upMajlis').value = folderId; $('upBaruWrap').classList.add('hide');
+    } else nama = (folders.find(f => f.id === folderId) || {}).nama || '';
+  } catch (e) {
+    $('errUpload').textContent = tiadaTindakan(e) ? 'Kemas kini Code.gs dahulu untuk guna upload.' : e.message; return;
+  }
+  const siapSet = new Set(baca(UP_SIAP, []));
+  const kunciF = f => folderId + '|' + f.name + '|' + f.size;
+  const baru = files.filter(f => !siapSet.has(kunciF(f)));
+  if (!baru.length) { $('errUpload').textContent = 'Semua gambar ini sudah pernah di-upload ke majlis ini.'; return; }
+  // Kesan muka 1 per 1 di laptop; hantar ke Drive di belakang tabir (maks 3 serentak)
+  const st = mulaProses('Sedang upload: ' + nama, baru.length);
+  const hantaran = new Set();
+  for (const file of baru) {
+    if (henti) break;
+    try {
+      const bmp = await createImageBitmap(file, { imageOrientation: 'from-image' });
+      const besar = kecilkan(bmp, 1600);
+      if (bmp.close) bmp.close();
+      const faces = await kesanMuka(besar);
+      const blob = await new Promise(r => besar.toBlob(r, 'image/jpeg', 0.85));
+      const data = await keBase64(blob), pratonton = kecilUrl(besar), thumb = thumbUrl(besar);
+      const kerja = api('uploadGambar', { token, folderId, nama: file.name.replace(/\.[^.]+$/, '') + '.jpg', data, w: besar.width, h: besar.height, faces, thumb })
+        .then(() => { st.muka += faces.length; tambahStrip(pratonton, faces.length); siapSet.add(kunciF(file)); simpan(UP_SIAP, [...siapSet].slice(-20000)); })
+        .catch(e => { st.gagal++; console.warn(file.name, e); })
+        .finally(() => { st.siap++; st.kemas(); hantaran.delete(kerja); });
+      hantaran.add(kerja);
+    } catch (e) { st.gagal++; st.siap++; st.kemas(); console.warn(file.name, e); }
+    while (hantaran.size >= 3) await Promise.race(hantaran);
+    await new Promise(r => setTimeout(r, 0));
+  }
+  await Promise.all(hantaran);
+  await tamatProses(st);
+}
+$('upFail').onchange = e => { uploadFail(e.target.files); e.target.value = ''; };
+$('upFolder').onchange = e => { uploadFail(e.target.files); e.target.value = ''; };
+$('btnHenti').onclick = () => {
+  if (!sedangImbas || henti) return;
+  henti = true;
+  $('btnHenti').disabled = true; $('btnHenti').textContent = 'Menghentikan…';
+  $('imbasTajuk').textContent = 'Menghentikan… tunggu sebentar';
+  toast('Menghabiskan gambar yang sedang diproses, kemudian berhenti.');
+};
+async function binaIndeks() { try { await api('binaIndeks', { token }); } catch (e) { console.warn('Indeks:', e.message); } }
+
+/* ---------- Ruang storan ---------- */
+const saizMesra = b => b >= 1073741824 ? (b / 1073741824).toFixed(b >= 10737418240 ? 0 : 1) + ' GB' : (b / 1048576).toFixed(0) + ' MB';
+function barRuang(pct) {
+  const warna = pct >= 90 ? 'var(--merah-ink,#c0392b)' : pct >= 70 ? '#e0a100' : '#2e9e5b';
+  return `<div class="bar" style="margin:6px 0 4px"><div style="width:${Math.max(2, Math.min(100, pct))}%;background:${warna}"></div></div>`;
+}
+async function muatRuang(segar) {
+  const isi = $('ruangIsi');
+  if (segar) isi.textContent = 'Mengira…';
+  try {
+    const r = await api('ruang', { token, segar: !!segar });
+    const d = r.drive, pct = d.had ? 100 * d.guna / d.had : 0;
+    isi.innerHTML = `
+      <div style="color:var(--tajuk);font-weight:600">Google Drive</div>
+      ${d.had ? barRuang(pct) : ''}
+      <div style="font-size:14px;color:var(--tajuk)">${saizMesra(d.guna)} digunakan${d.had ? ' daripada ' + saizMesra(d.had) + ' (' + pct.toFixed(0) + '%)' : ''}</div>
+      ${d.had ? `<div style="font-size:14px;margin-top:2px">Baki: <b style="color:var(--tajuk)">${saizMesra(Math.max(0, d.had - d.guna))}</b></div>` : ''}`;
+  } catch (e) {
+    isi.textContent = tiadaTindakan(e) ? 'Kemas kini Code.gs dahulu untuk lihat ruang storan.' : 'Tidak dapat dikira: ' + e.message;
+  }
+}
+$('btnRuang').onclick = async () => { const pulih = sibuk($('btnRuang'), 'Mengira…'); await muatRuang(true); pulih(); };
+
+/* ---------- Galeri admin ---------- */
+let gaFolder = null, gaMula = 0, gaJumlah = 0, gaJalan = false;
+async function bukaGaleri(f) {
+  gaFolder = f; gaMula = 0; gaJumlah = 0;
+  $('gaTajuk').textContent = f.nama; $('gaInfo').textContent = 'Memuatkan…'; $('gaGrid').innerHTML = '';
+  $('gaLagi').classList.add('hide'); $('galeriAdm').classList.add('on');
+  await gaMuatLagi();
+}
+async function gaMuatLagi() {
+  if (gaJalan || !gaFolder) return;
+  gaJalan = true; $('gaLagi').disabled = true;
+  try {
+    const r = await api('galeriFolder', { token, folderId: gaFolder.id, mula: gaMula, had: 48 });
+    gaJumlah = r.jumlah; gaMula += r.gambar.length;
+    const tiadaMuka = r.gambar.filter(g => !g.muka).length;
+    $('gaInfo').textContent = `${gaJumlah} gambar${gaMula < gaJumlah ? ' · dipapar ' + gaMula : ''}`;
+    $('gaGrid').insertAdjacentHTML('beforeend', r.gambar.map(g => `<button data-id="${esc(g.id)}" data-nama="${esc(g.nama)}" data-muka="${g.muka}" aria-label="${esc(g.nama)}"><img alt="" data-ga="${esc(g.id)}"><span class="${g.muka ? '' : 'kosong'}">${g.muka} muka</span></button>`).join(''));
+    if (!gaJumlah) $('gaGrid').innerHTML = '<p class="mut">Belum ada gambar dalam majlis ini.</p>';
+    $('gaLagi').classList.toggle('hide', gaMula >= gaJumlah);
+    const ids = r.gambar.map(g => g.id);
+    for (let i = 0; i < ids.length; i += 12) {
+      const part = ids.slice(i, i + 12);
+      api('thumbsAdmin', { token, ids: part }).then(urls => part.forEach((id, k) => {
+        const im = $('gaGrid').querySelector(`img[data-ga="${CSS.escape(id)}"]`); if (im && urls[k]) im.src = urls[k];
+      })).catch(e => console.warn(e));
+    }
+  } catch (e) { $('gaInfo').textContent = 'Ralat: ' + (tiadaTindakan(e) ? 'kemas kini Code.gs dahulu.' : e.message); }
+  gaJalan = false; $('gaLagi').disabled = false;
+}
+$('gaLagi').onclick = async () => { const pulih = sibuk($('gaLagi'), 'Memuatkan…'); await gaMuatLagi(); pulih(); };
+$('gaTutup').onclick = () => $('galeriAdm').classList.remove('on');
+$('gaGrid').onclick = async e => {
+  const b = e.target.closest('button[data-id]'); if (!b) return;
+  const kecil = b.querySelector('img').src;
+  $('gaImg').src = kecil || ''; $('gaKet').textContent = b.dataset.nama + ' · ' + b.dataset.muka + ' muka dikesan';
+  $('gaLihat').classList.add('on');
+  try { const u = await api('thumbsAdmin', { token, ids: [b.dataset.id], saiz: 1600 }); if (u[0] && $('gaLihat').classList.contains('on')) $('gaImg').src = u[0]; } catch (err) {}
+};
+$('gaLihatTutup').onclick = () => $('gaLihat').classList.remove('on');
+$('gaLihat').onclick = e => { if (e.target.id === 'gaLihat') $('gaLihat').classList.remove('on'); };
+
+/* ---------- Kod QR majlis ---------- */
+const muatSkrip = src => new Promise((ok, no) => { const sk = document.createElement('script'); sk.src = src; sk.onload = ok; sk.onerror = no; document.head.appendChild(sk); });
+let qrSemasa = null;
+const pautanApp = () => location.origin + location.pathname.replace(/index\.html$/, '');
+async function bukaQR(f) {
+  try { if (!window.qrcode) await muatSkrip('https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js'); }
+  catch (e) { toast('Gagal memuatkan penjana QR. Semak internet.'); return; }
+  const link = pautanApp() + '?majlis=' + encodeURIComponent(f.nama);
+  const qr = qrcode(0, 'M'); qr.addData(link); qr.make();
+  qrSemasa = { qr, link, nama: f.nama };
+  $('qrTajuk').textContent = f.nama; $('qrLink').textContent = link;
+  $('qrBox').innerHTML = qr.createSvgTag({ cellSize: 8, margin: 2, scalable: true });
+  const svg = $('qrBox').querySelector('svg'); if (svg) { svg.style.width = '100%'; svg.style.height = '100%'; }
+  $('qrModal').classList.add('on');
+}
+function lukisQR(px) {
+  const { qr } = qrSemasa, n = qr.getModuleCount(), tepi = 4, sel = Math.floor(px / (n + tepi * 2));
+  const c = document.createElement('canvas'); c.width = c.height = sel * (n + tepi * 2);
+  const x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.fillStyle = '#232a5c';
+  for (let r = 0; r < n; r++) for (let k = 0; k < n; k++) if (qr.isDark(r, k)) x.fillRect((k + tepi) * sel, (r + tepi) * sel, sel, sel);
+  return c;
+}
+$('qrMuat').onclick = () => {
+  if (!qrSemasa) return;
+  toast('Kod QR dimuat turun.');
+  const a = document.createElement('a'); a.href = lukisQR(1024).toDataURL('image/png');
+  a.download = 'QR_' + qrSemasa.nama.replace(/[^\w-]+/g, '_') + '.png'; document.body.appendChild(a); a.click(); a.remove();
+};
+$('qrCetak').onclick = () => {
+  if (!qrSemasa) return;
+  const w = window.open('', '_blank'); if (!w) { toast('Benarkan pop-up untuk cetak poster.'); return; }
+  toast('Membuka poster untuk dicetak…');
+  const qrUrl = lukisQR(1200).toDataURL('image/png'), logo = pautanApp() + 'logo.png';
+  w.document.write(`<!DOCTYPE html><html lang="ms"><head><meta charset="utf-8"><title>Poster ${esc(qrSemasa.nama)}</title>
+<style>@page{size:A4;margin:14mm}body{font-family:Inter,Arial,sans-serif;color:#232a5c;text-align:center;margin:0}
+.logo{width:90px;margin-top:10px}h1{font-size:38px;margin:10px 0 0}h1 span{color:#c8241a}
+h2{font-size:26px;margin:6px 0 18px;color:#111}.qr{width:62%;max-width:120mm;border:6px solid #f2c935;border-radius:18px}
+ol{display:inline-block;text-align:left;font-size:18px;line-height:1.7;margin:18px 0 8px}.link{font-size:12px;color:#5b6478;word-break:break-all}</style></head>
+<body><img class="logo" src="${logo}" alt=""><h1>CONVENT <span>Photo</span></h1><h2>${esc(qrSemasa.nama)}</h2>
+<img class="qr" src="${qrUrl}" alt="Kod QR"><ol><li>Imbas kod QR dengan kamera telefon</li><li>Buat selfie &amp; kelip mata</li><li>Lihat &amp; simpan gambar anda</li></ol>
+<p class="link">${esc(qrSemasa.link)}</p><script>onload=()=>setTimeout(()=>print(),400)<\/script></body></html>`);
+  w.document.close();
+};
+$('qrTutup').onclick = () => $('qrModal').classList.remove('on');
+
+/* ---------- Pengguna datang dari kod QR majlis ---------- */
+let majlisQR = '';
+try {
+  const m = new URLSearchParams(location.search).get('majlis');
+  if (m) { majlisQR = m.slice(0, 120); sessionStorage.setItem('smkrp_majlis', majlisQR); }
+  else majlisQR = sessionStorage.getItem('smkrp_majlis') || '';
+} catch (e) {}
+if (majlisQR) { $('bannerNama').textContent = 'Majlis: ' + majlisQR; $('bannerMajlis').classList.remove('hide'); }
+
+/* ================= PASANG (PWA) ================= */
+if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+
+/* ---------- Versi app: semak versi terkini di GitHub ---------- */
+// Tukar VERSI setiap kali app dikemas kini (format: tahun.bulan.hari-n)
+const VERSI = '2026.12.01-6', VERSI_NOTA = 'Gambar terus jelas semasa dimuatkan';
+$('versiTeks').textContent = (() => {
+  const m = VERSI.match(/^(\d{4})\.(\d{2})\.(\d{2})/);
+  const bulan = ['Januari', 'Februari', 'Mac', 'April', 'Mei', 'Jun', 'Julai', 'Ogos', 'September', 'Oktober', 'November', 'Disember'];
+  return m ? +m[3] + ' ' + bulan[+m[2] - 1] + ' ' + m[1] : VERSI;
+})();
+let versiDitolak = '';
+async function semakVersi(manual) {
+  if (!navigator.onLine) { if (manual) toast('Tiada internet.'); return; }
+  try {
+    const t = await (await fetch('index.html?cek=' + Date.now(), { cache: 'no-store' })).text();
+    const m = t.match(/const VERSI = '([^']+)'/);
+    if (m && m[1] !== VERSI) {
+      if (manual || m[1] !== versiDitolak) $('versiBaru').classList.remove('hide');
+    } else if (manual) toast('Anda sudah guna versi terkini.');
+  } catch (e) { if (manual) toast('Tidak dapat semak sekarang.'); }
+}
+async function kemasKiniApp() {
+  $('vbKemas').disabled = true; $('vbKemas').textContent = 'Mengemas kini…';
+  try {
+    const reg = 'serviceWorker' in navigator && await navigator.serviceWorker.getRegistration();
+    if (reg) await reg.update();
+    const ks = await caches.keys();
+    await Promise.all(ks.filter(k => /^smkrp-v/.test(k)).map(k => caches.delete(k)));
+  } catch (e) {}
+  location.reload();
+}
+$('vbKemas').onclick = kemasKiniApp;
+$('vbNanti').onclick = () => {
+  $('versiBaru').classList.add('hide');
+  fetch('index.html?cek=' + Date.now(), { cache: 'no-store' }).then(r => r.text()).then(t => { const m = t.match(/const VERSI = '([^']+)'/); if (m) versiDitolak = m[1]; }).catch(() => {});
+};
+$('btnSemakVersi').onclick = () => semakVersi(true);
+setTimeout(() => semakVersi(false), 4000);
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') semakVersi(false); });
+const dalamApp = /FBAN|FBAV|FB_IAB|Instagram|WhatsApp|Line\/|Telegram|TikTok|musical_ly|Snapchat|; wv\)/i.test(navigator.userAgent)
+  || (/iphone|ipad|ipod/i.test(navigator.userAgent) && !/Safari\//.test(navigator.userAgent) && !(navigator.standalone === true));
+const standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+const ios = /iphone|ipad|ipod/i.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+if (standalone) { $('btnPasangAtas').classList.add('hide'); $('kadPasang').classList.add('hide'); }
+let promptPasang = null;
+addEventListener('beforeinstallprompt', e => { e.preventDefault(); if (dalamBingkai) return; promptPasang = e; $('btnPasangTerus').classList.remove('hide'); });
+function tabPanduan(t) {
+  $('tabAndroid').classList.toggle('on', t === 'a'); $('tabIos').classList.toggle('on', t === 'i');
+  $('tabAndroid').setAttribute('aria-selected', t === 'a'); $('tabIos').setAttribute('aria-selected', t === 'i');
+  $('pAndroid').classList.toggle('hide', t !== 'a'); $('pIos').classList.toggle('hide', t !== 'i');
+}
+function bukaPanduan() { tabPanduan(ios ? 'i' : 'a'); $('panduan').classList.add('on'); }
+$('btnPasangAtas').onclick = bukaPanduan;
+$('btnCaraPasang').onclick = bukaPanduan;
+$('tabAndroid').onclick = () => tabPanduan('a');
+$('tabIos').onclick = () => tabPanduan('i');
+$('pTutup').onclick = () => $('panduan').classList.remove('on');
+$('panduan').onclick = e => { if (e.target.id === 'panduan') $('panduan').classList.remove('on'); };
+$('btnPasangTerus').onclick = async () => {
+  if (!promptPasang) return;
+  promptPasang.prompt();
+  const r = await promptPasang.userChoice;
+  promptPasang = null; $('btnPasangTerus').classList.add('hide');
+  if (r.outcome === 'accepted') { $('panduan').classList.remove('on'); toast('App sedang dipasang di skrin utama.'); }
+};
+$('pSalin').onclick = async () => {
+  const u = location.origin + location.pathname.replace(/index\.html$/, '');
+  try { await navigator.clipboard.writeText(u); toast('Link disalin. Tampal dalam Safari / Chrome.'); }
+  catch (e) { toast(u); }
+};
+addEventListener('appinstalled', () => { $('btnPasangAtas').classList.add('hide'); $('kadPasang').classList.add('hide'); });
+
+/* ================= MULA ================= */
+// Muat awal halaman pertama Galeri di belakang tabir, supaya tab Galeri terus keluar
+setTimeout(() => { if (!gMajlis && !gAmbilJanji && navigator.onLine) gAmbil().then(() => { if (location.hash === '#galeri') gIsi(); }).catch(() => {}); }, 2500);
+setTimeout(async () => {
+  try {
+    const c = await caches.open(THUMB_SIMPAN), k = await c.keys();
+    if (k.length > 4000) await Promise.all(k.slice(0, k.length - 3000).map(x => c.delete(x)));
+  } catch (e) {}
+}, 15000);
+(async () => {
+  route();
+  api('info').then(i => {
+    $('hdrKecil').textContent = 'Kenangan ' + i.sekolah;
+    const anak = '<svg class="anak" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6"/></svg>';
+    $('stats').innerHTML = `<a class="stat" href="#galeri" aria-label="Lihat semua gambar dalam Galeri"><b>${Number(i.gambar).toLocaleString()}</b><span>gambar boleh dicari</span>${anak}</a><a class="stat" href="#galeri" aria-label="Lihat majlis dalam Galeri"><b>${Number(i.majlis)}</b><span>majlis</span>${anak}</a>`;
+  }).catch(() => {});
+  if (dalamApp) $('appNota').classList.remove('hide');
+  $('lblMula').textContent = 'Menyediakan…';
+  const lp = sediaLandmarker(); lp.catch(() => {});      // muat serentak, bukan selepas tekan butang
+  try {
+    await Promise.race([muatModel(), new Promise((_, no) => setTimeout(() => no(new Error('lambat')), 90000))]);
+    // "Panaskan" enjin muka sekali supaya imbasan pertama tidak tersekat
+    try { const c = document.createElement('canvas'); c.width = c.height = 160; await faceapi.detectSingleFace(c, new faceapi.TinyFaceDetectorOptions({ inputSize: 416 })); await faceapi.detectFaceLandmarks(c); await faceapi.computeFaceDescriptor(c); } catch (e) {}
+    $('btnMula').disabled = false; $('lblMula').textContent = 'Mula selfie';
+  }
+  catch (e) { $('lblMula').textContent = 'Gagal dimuat'; $('errUtama').textContent = 'Model muka gagal dimuatkan. Semak internet dan muat semula.'; }
+})();
+}
+</script>
+</body>
+</html>
